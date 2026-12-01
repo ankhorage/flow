@@ -19,6 +19,7 @@ import { createHeadlessRunControl } from './createHeadlessRunControl.js';
 import { executeDurableHeadlessStepAsync as executeDurableHeadlessGraphStepAsync } from './executeDurableHeadlessStepAsync.js';
 import { observeFlowRuntimeAsync } from './observeFlowRuntimeAsync.js';
 import { reconcileDurableHeadlessStepAsync } from './reconcileDurableHeadlessStepAsync.js';
+import { isCanonicalInstant, scheduledRunAt } from './scheduledRunAt.js';
 import { synchronizeHeadlessRunAsync } from './synchronizeHeadlessRunAsync.js';
 
 /*** Compose the canonical versioned workflow API and client-independent worker boundary. */
@@ -127,6 +128,8 @@ const triggerAsync = async (
     return rejectedTriggerAsync(dependencies, 'FLOW_TRIGGER_NOT_SUPPORTED');
   assertFlowGraphSchemasSupported(revision.definition.nodes, dependencies.schemaRegistry);
   const now = clock.now().toISOString();
+  if (input.runAt !== undefined && !isCanonicalInstant(input.runAt))
+    return rejectedTriggerAsync(dependencies, 'FLOW_RUN_AT_INVALID');
   const run: FlowRunSnapshot = {
     createdAt: now,
     flow: { id: revision.definition.id, version: revision.definition.version },
@@ -134,7 +137,13 @@ const triggerAsync = async (
     ...(input.input === undefined ? {} : { input: input.input }),
     status: 'pending',
     steps: [],
-    trigger: { kind: trigger.kind, triggerId: trigger.id },
+    trigger: {
+      kind: trigger.kind,
+      triggerId: trigger.id,
+      ...(input.runAt === undefined
+        ? {}
+        : { data: { kind: 'inline' as const, value: { runAt: input.runAt } } }),
+    },
   };
   const saved = await dependencies.store.saveRunAsync(
     input.scope,
@@ -200,7 +209,7 @@ const initialWork = (
     return [
       {
         attempt: 1,
-        dueAt: now,
+        dueAt: scheduledRunAt(run) ?? now,
         effectKind: 'internal',
         flow: run.flow,
         id: `${run.id}:step:__flow_complete__:attempt:1`,
@@ -218,7 +227,7 @@ const initialWork = (
       if (node === undefined) throw new Error(`FLOW_GRAPH_UNKNOWN_NODE:${nodeId}`);
       return createDurableHeadlessWork({
         attempt: 1,
-        dueAt: now,
+        dueAt: scheduledRunAt(run) ?? now,
         flow: run.flow,
         ...(run.input === undefined ? {} : { input: run.input }),
         node,

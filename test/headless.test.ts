@@ -66,6 +66,49 @@ describe('headless Flow runtime', () => {
     ]);
   });
 
+  it('defers a durable run until its runAt instant across a runtime restart', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'flow-headless-run-at-'));
+    const runtimePath = join(directory, 'runtime.json');
+    const clock = mutableClock(new Date('2026-11-15T10:00:00.000Z'));
+    const create = () =>
+      createFlowRuntime({
+        clock,
+        nodeRegistry: createDefaultNodeRegistry(),
+        persistence: FileFlowPersistenceAdapter(`${runtimePath}.durable`),
+        store: FileFlowRuntimeStore(runtimePath),
+      });
+    try {
+      const first = create();
+      await first.createDraftAsync(scope, definition);
+      await first.publishAsync(scope, 'demo', 1);
+      const run = await first.triggerAsync({
+        flowId: 'demo',
+        idempotencyKey: 'scheduled',
+        runAt: '2026-11-15T11:00:00.000Z',
+        scope,
+        triggerId: 'hook',
+      });
+      await expect(
+        first.triggerAsync({
+          flowId: 'demo',
+          idempotencyKey: 'invalid',
+          runAt: 'tomorrow',
+          scope,
+          triggerId: 'hook',
+        }),
+      ).rejects.toThrow('FLOW_RUN_AT_INVALID');
+      expect(await first.runWorkerTickAsync()).toEqual([]);
+      const restarted = create();
+      expect(await restarted.runWorkerTickAsync()).toEqual([]);
+      expect((await restarted.getRunAsync(scope, run.id))?.status).toBe('pending');
+      clock.advance(3_600_000);
+      expect(await restarted.runWorkerTickAsync()).toEqual([run.id]);
+      expect((await restarted.getRunAsync(scope, run.id))?.status).toBe('succeeded');
+    } finally {
+      await rm(directory, { force: true, recursive: true });
+    }
+  });
+
   it('enforces HTTP auth, stable rate-limit errors, and redacted run data', async () => {
     const runtime = createFlowRuntime({
       nodeRegistry: createDefaultNodeRegistry(),
