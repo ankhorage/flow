@@ -224,12 +224,17 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/domain/createDefaultNodeRegistry.ts">
       src/features/execution/domain/createDefaultNodeRegistry.ts
-      <small>3 functions</small>
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/domain/createDurableRun.ts">
       src/features/execution/domain/createDurableRun.ts
       <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/execution/domain/createFlowNodeOperationResolver.ts">
+      src/features/execution/domain/createFlowNodeOperationResolver.ts
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/execution/domain/createRetryWork.ts">
@@ -386,9 +391,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>64</strong><span class="muted">public exports</span></div>
+        <div><strong>68</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>70</strong><span class="muted">modules</span></div>
+        <div><strong>71</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -406,7 +411,11 @@
   </section>
     <section class="panel">
     <h2>Policy findings</h2>
-    <article class="item" data-search="documentation.public-function.description warning Exported function isCronDueAt has no documentation description. src/features/execution/domain/isCronDueAt.ts">
+    <article class="item" data-search="documentation.public-function.description warning Exported function createFlowNodeOperationResolver has no documentation description. src/features/execution/domain/createFlowNodeOperationResolver.ts">
+          <h3>documentation.public-function.description</h3>
+          <p><strong>warning</strong> — Exported function createFlowNodeOperationResolver has no documentation description.</p>
+          <p class="muted"><code>src/features/execution/domain/createFlowNodeOperationResolver.ts:11</code></p>
+        </article><article class="item" data-search="documentation.public-function.description warning Exported function isCronDueAt has no documentation description. src/features/execution/domain/isCronDueAt.ts">
           <h3>documentation.public-function.description</h3>
           <p><strong>warning</strong> — Exported function isCronDueAt has no documentation description.</p>
           <p class="muted"><code>src/features/execution/domain/isCronDueAt.ts:2</code></p>
@@ -527,10 +536,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/execution/domain/createDurableRun.ts</code>, <code>src/features/execution/ports/FlowPersistencePort.ts</code>, <code>src/types/durableExecution.ts</code>, <code>src/types/execution.ts</code>, <code>src/types/headless.ts</code></p>
     <p><strong>Exports:</strong> <code>createDurableRunAsync</code></p>
-  </article><article class="item" data-search="src/features/execution/application/executeFlowAsync.ts src/features/execution/domain/assertFlowGraphSchemasSupported.ts src/features/execution/domain/planFlowNodeInput.ts src/features/execution/domain/validateFlowDataSchema.ts src/types/execution.ts executeFlowAsync">
+  </article><article class="item" data-search="src/features/execution/application/executeFlowAsync.ts src/features/execution/domain/assertFlowGraphSchemasSupported.ts src/features/execution/domain/createFlowNodeOperationResolver.ts src/features/execution/domain/planFlowNodeInput.ts src/features/execution/domain/validateFlowDataSchema.ts src/types/execution.ts executeFlowAsync">
     <h3>src/features/execution/application/executeFlowAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/execution/domain/assertFlowGraphSchemasSupported.ts</code>, <code>src/features/execution/domain/planFlowNodeInput.ts</code>, <code>src/features/execution/domain/validateFlowDataSchema.ts</code>, <code>src/types/execution.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/domain/assertFlowGraphSchemasSupported.ts</code>, <code>src/features/execution/domain/createFlowNodeOperationResolver.ts</code>, <code>src/features/execution/domain/planFlowNodeInput.ts</code>, <code>src/features/execution/domain/validateFlowDataSchema.ts</code>, <code>src/types/execution.ts</code></p>
     <p><strong>Exports:</strong> <code>executeFlowAsync</code></p>
   </article><article class="item" data-search="src/features/execution/application/runDurableWorkerAsync.ts src/features/execution/domain/createRetryWork.ts src/features/execution/ports/FlowPersistencePort.ts src/features/security/FlowSecurityError.ts src/types/durableExecution.ts src/types/execution.ts src/types/security.ts runDurableWorkerAsync">
     <h3>src/features/execution/application/runDurableWorkerAsync.ts</h3>
@@ -547,21 +556,26 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/durableExecution.ts</code></p>
     <p><strong>Exports:</strong> <code>calculateRetryDueAt</code></p>
-  </article><article class="item" data-search="src/features/execution/domain/compileFlowGraph.ts src/types/execution.ts compileFlowGraph">
+  </article><article class="item" data-search="src/features/execution/domain/compileFlowGraph.ts src/features/execution/domain/createFlowNodeOperationResolver.ts src/types/execution.ts compileFlowGraph">
     <h3>src/features/execution/domain/compileFlowGraph.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/execution.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/domain/createFlowNodeOperationResolver.ts</code>, <code>src/types/execution.ts</code></p>
     <p><strong>Exports:</strong> <code>compileFlowGraph</code></p>
-  </article><article class="item" data-search="src/features/execution/domain/createDefaultNodeRegistry.ts src/types/execution.ts createDefaultNodeRegistry">
+  </article><article class="item" data-search="src/features/execution/domain/createDefaultNodeRegistry.ts src/features/execution/domain/createFlowNodeOperationResolver.ts src/types/execution.ts createDefaultNodeRegistry">
     <h3>src/features/execution/domain/createDefaultNodeRegistry.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/execution.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/domain/createFlowNodeOperationResolver.ts</code>, <code>src/types/execution.ts</code></p>
     <p><strong>Exports:</strong> <code>createDefaultNodeRegistry</code></p>
   </article><article class="item" data-search="src/features/execution/domain/createDurableRun.ts src/types/durableExecution.ts createDurableRun">
     <h3>src/features/execution/domain/createDurableRun.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/durableExecution.ts</code></p>
     <p><strong>Exports:</strong> <code>createDurableRun</code></p>
+  </article><article class="item" data-search="src/features/execution/domain/createFlowNodeOperationResolver.ts src/types/execution.ts createFlowNodeOperationResolver resolveFlowNodeOperation">
+    <h3>src/features/execution/domain/createFlowNodeOperationResolver.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/execution.ts</code></p>
+    <p><strong>Exports:</strong> <code>createFlowNodeOperationResolver</code>, <code>resolveFlowNodeOperation</code></p>
   </article><article class="item" data-search="src/features/execution/domain/createRetryWork.ts src/features/execution/domain/calculateRetryDueAt.ts src/types/durableExecution.ts createRetryWork">
     <h3>src/features/execution/domain/createRetryWork.ts</h3>
     <p class="muted">Referenced module</p>
@@ -622,10 +636,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>toApprovalAvailabilityRecord</code></p>
-  </article><article class="item" data-search="src/features/headless/application/createDurableHeadlessWork.ts src/types/durableExecution.ts src/types/execution.ts createDurableHeadlessWork">
+  </article><article class="item" data-search="src/features/headless/application/createDurableHeadlessWork.ts src/features/execution/domain/createFlowNodeOperationResolver.ts src/types/durableExecution.ts src/types/execution.ts createDurableHeadlessWork">
     <h3>src/features/headless/application/createDurableHeadlessWork.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/types/durableExecution.ts</code>, <code>src/types/execution.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/domain/createFlowNodeOperationResolver.ts</code>, <code>src/types/durableExecution.ts</code>, <code>src/types/execution.ts</code></p>
     <p><strong>Exports:</strong> <code>createDurableHeadlessWork</code></p>
   </article><article class="item" data-search="src/features/headless/application/createFlowRuntime.ts src/features/execution/application/createDurableRunAsync.ts src/features/execution/application/runDurableWorkerAsync.ts src/features/execution/domain/assertFlowGraphSchemasSupported.ts src/features/execution/domain/compileFlowGraph.ts src/features/headless/application/createDurableHeadlessWork.ts src/features/headless/application/createHeadlessRunControl.ts src/features/headless/application/executeDurableHeadlessStepAsync.ts src/features/headless/application/observeFlowRuntimeAsync.ts src/features/headless/application/reconcileDurableHeadlessStepAsync.ts src/features/headless/application/synchronizeHeadlessRunAsync.ts src/types/durableExecution.ts src/types/headless.ts createFlowRuntime">
     <h3>src/features/headless/application/createFlowRuntime.ts</h3>
@@ -637,10 +651,10 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/execution/application/cancelDurableRunAsync.ts</code>, <code>src/types/headless.ts</code></p>
     <p><strong>Exports:</strong> <code>createHeadlessRunControl</code></p>
-  </article><article class="item" data-search="src/features/headless/application/executeDurableHeadlessStepAsync.ts src/features/execution/application/executeFlowAsync.ts src/features/execution/domain/assertFlowGraphSchemasSupported.ts src/features/execution/domain/compileFlowGraph.ts src/features/execution/domain/planFlowNodeInput.ts src/features/headless/application/createDurableHeadlessWork.ts src/types/durableExecution.ts src/types/execution.ts executeDurableHeadlessStepAsync">
+  </article><article class="item" data-search="src/features/headless/application/executeDurableHeadlessStepAsync.ts src/features/execution/application/executeFlowAsync.ts src/features/execution/domain/assertFlowGraphSchemasSupported.ts src/features/execution/domain/compileFlowGraph.ts src/features/execution/domain/createFlowNodeOperationResolver.ts src/features/execution/domain/planFlowNodeInput.ts src/features/headless/application/createDurableHeadlessWork.ts src/types/durableExecution.ts src/types/execution.ts executeDurableHeadlessStepAsync">
     <h3>src/features/headless/application/executeDurableHeadlessStepAsync.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/execution/application/executeFlowAsync.ts</code>, <code>src/features/execution/domain/assertFlowGraphSchemasSupported.ts</code>, <code>src/features/execution/domain/compileFlowGraph.ts</code>, <code>src/features/execution/domain/planFlowNodeInput.ts</code>, <code>src/features/headless/application/createDurableHeadlessWork.ts</code>, <code>src/types/durableExecution.ts</code>, <code>src/types/execution.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/execution/application/executeFlowAsync.ts</code>, <code>src/features/execution/domain/assertFlowGraphSchemasSupported.ts</code>, <code>src/features/execution/domain/compileFlowGraph.ts</code>, <code>src/features/execution/domain/createFlowNodeOperationResolver.ts</code>, <code>src/features/execution/domain/planFlowNodeInput.ts</code>, <code>src/features/headless/application/createDurableHeadlessWork.ts</code>, <code>src/types/durableExecution.ts</code>, <code>src/types/execution.ts</code></p>
     <p><strong>Exports:</strong> <code>executeDurableHeadlessStepAsync</code></p>
   </article><article class="item" data-search="src/features/headless/application/observeFlowRuntimeAsync.ts src/types/headless.ts observeFlowRuntimeAsync">
     <h3>src/features/headless/application/observeFlowRuntimeAsync.ts</h3>
@@ -712,11 +726,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>FlowSecurityError</code></p>
-  </article><article class="item" data-search="src/index.ts calculateRetryDueAt compileFlowGraph createDefaultNodeRegistry createDurableRun createDurableRunAsync createFlowRuntime createFlowSecurityPort createRetryWork executeFlowAsync FileFlowPersistenceAdapter FileFlowRuntimeStore FlowApprovalAvailability FlowApprovalStorePort FlowAuditRecord FlowClock FlowCompiledGraph FlowDefinitionRef FlowDurableEffectPort FlowDurableEffectResult FlowDurableRun FlowDurableWork FlowExecutionResult FlowHttpAccessPort FlowHttpAuthenticatorPort FlowNodeEffect FlowNodeEffectIdentity FlowNodeOperation FlowNodeOperationResult FlowNodeRegistry FlowObservabilityPort FlowOperationStorePort FlowOutboundTransportPort FlowOutboxRecord FlowPersistencePort FlowRateLimitPort FlowResolvedSecrets FlowRetryPolicy FlowRunCheckpoint FlowRunEvent FlowRunRequest FlowRuntime FlowRuntimeDependencies FlowRuntimeStorePort FlowSecretCreateInput FlowSecretMetadata FlowSecretRevokeInput FlowSecurityActor FlowSecurityApproval FlowSecurityAuditEvent FlowSecurityAuditPort FlowSecurityError FlowSecurityGrant FlowSecurityOperation FlowSecurityOperationIdentity FlowSecurityPermit FlowSecurityPort FlowSecurityTarget FlowWorkerOutcome FlowWorkerResult FlowWorkflowRevision InMemoryFlowObservability InMemoryFlowPersistenceAdapter InMemoryFlowRuntimeStore isCronDueAt">
+  </article><article class="item" data-search="src/index.ts calculateRetryDueAt compileFlowGraph createDefaultNodeRegistry createDurableRun createDurableRunAsync createFlowNodeOperationResolver createFlowRuntime createFlowSecurityPort createRetryWork executeFlowAsync FileFlowPersistenceAdapter FileFlowRuntimeStore FlowApprovalAvailability FlowApprovalStorePort FlowAuditRecord FlowCapabilityRegistryPort FlowCapabilityResolverPort FlowClock FlowCompiledGraph FlowDefinitionRef FlowDurableEffectPort FlowDurableEffectResult FlowDurableRun FlowDurableWork FlowExecutionResult FlowHttpAccessPort FlowHttpAuthenticatorPort FlowNodeEffect FlowNodeEffectIdentity FlowNodeOperation FlowNodeOperationResolver FlowNodeOperationResult FlowNodeRegistry FlowObservabilityPort FlowOperationStorePort FlowOutboundTransportPort FlowOutboxRecord FlowPersistencePort FlowRateLimitPort FlowResolvedSecrets FlowRetryPolicy FlowRunCheckpoint FlowRunEvent FlowRunRequest FlowRuntime FlowRuntimeDependencies FlowRuntimeStorePort FlowSecretCreateInput FlowSecretMetadata FlowSecretRevokeInput FlowSecurityActor FlowSecurityApproval FlowSecurityAuditEvent FlowSecurityAuditPort FlowSecurityError FlowSecurityGrant FlowSecurityOperation FlowSecurityOperationIdentity FlowSecurityPermit FlowSecurityPort FlowSecurityTarget FlowWorkerOutcome FlowWorkerResult FlowWorkflowRevision InMemoryFlowObservability InMemoryFlowPersistenceAdapter InMemoryFlowRuntimeStore isCronDueAt">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>calculateRetryDueAt</code>, <code>compileFlowGraph</code>, <code>createDefaultNodeRegistry</code>, <code>createDurableRun</code>, <code>createDurableRunAsync</code>, <code>createFlowRuntime</code>, <code>createFlowSecurityPort</code>, <code>createRetryWork</code>, <code>executeFlowAsync</code>, <code>FileFlowPersistenceAdapter</code>, <code>FileFlowRuntimeStore</code>, <code>FlowApprovalAvailability</code>, <code>FlowApprovalStorePort</code>, <code>FlowAuditRecord</code>, <code>FlowClock</code>, <code>FlowCompiledGraph</code>, <code>FlowDefinitionRef</code>, <code>FlowDurableEffectPort</code>, <code>FlowDurableEffectResult</code>, <code>FlowDurableRun</code>, <code>FlowDurableWork</code>, <code>FlowExecutionResult</code>, <code>FlowHttpAccessPort</code>, <code>FlowHttpAuthenticatorPort</code>, <code>FlowNodeEffect</code>, <code>FlowNodeEffectIdentity</code>, <code>FlowNodeOperation</code>, <code>FlowNodeOperationResult</code>, <code>FlowNodeRegistry</code>, <code>FlowObservabilityPort</code>, <code>FlowOperationStorePort</code>, <code>FlowOutboundTransportPort</code>, <code>FlowOutboxRecord</code>, <code>FlowPersistencePort</code>, <code>FlowRateLimitPort</code>, <code>FlowResolvedSecrets</code>, <code>FlowRetryPolicy</code>, <code>FlowRunCheckpoint</code>, <code>FlowRunEvent</code>, <code>FlowRunRequest</code>, <code>FlowRuntime</code>, <code>FlowRuntimeDependencies</code>, <code>FlowRuntimeStorePort</code>, <code>FlowSecretCreateInput</code>, <code>FlowSecretMetadata</code>, <code>FlowSecretRevokeInput</code>, <code>FlowSecurityActor</code>, <code>FlowSecurityApproval</code>, <code>FlowSecurityAuditEvent</code>, <code>FlowSecurityAuditPort</code>, <code>FlowSecurityError</code>, <code>FlowSecurityGrant</code>, <code>FlowSecurityOperation</code>, <code>FlowSecurityOperationIdentity</code>, <code>FlowSecurityPermit</code>, <code>FlowSecurityPort</code>, <code>FlowSecurityTarget</code>, <code>FlowWorkerOutcome</code>, <code>FlowWorkerResult</code>, <code>FlowWorkflowRevision</code>, <code>InMemoryFlowObservability</code>, <code>InMemoryFlowPersistenceAdapter</code>, <code>InMemoryFlowRuntimeStore</code>, <code>isCronDueAt</code></p>
+    <p><strong>Exports:</strong> <code>calculateRetryDueAt</code>, <code>compileFlowGraph</code>, <code>createDefaultNodeRegistry</code>, <code>createDurableRun</code>, <code>createDurableRunAsync</code>, <code>createFlowNodeOperationResolver</code>, <code>createFlowRuntime</code>, <code>createFlowSecurityPort</code>, <code>createRetryWork</code>, <code>executeFlowAsync</code>, <code>FileFlowPersistenceAdapter</code>, <code>FileFlowRuntimeStore</code>, <code>FlowApprovalAvailability</code>, <code>FlowApprovalStorePort</code>, <code>FlowAuditRecord</code>, <code>FlowCapabilityRegistryPort</code>, <code>FlowCapabilityResolverPort</code>, <code>FlowClock</code>, <code>FlowCompiledGraph</code>, <code>FlowDefinitionRef</code>, <code>FlowDurableEffectPort</code>, <code>FlowDurableEffectResult</code>, <code>FlowDurableRun</code>, <code>FlowDurableWork</code>, <code>FlowExecutionResult</code>, <code>FlowHttpAccessPort</code>, <code>FlowHttpAuthenticatorPort</code>, <code>FlowNodeEffect</code>, <code>FlowNodeEffectIdentity</code>, <code>FlowNodeOperation</code>, <code>FlowNodeOperationResolver</code>, <code>FlowNodeOperationResult</code>, <code>FlowNodeRegistry</code>, <code>FlowObservabilityPort</code>, <code>FlowOperationStorePort</code>, <code>FlowOutboundTransportPort</code>, <code>FlowOutboxRecord</code>, <code>FlowPersistencePort</code>, <code>FlowRateLimitPort</code>, <code>FlowResolvedSecrets</code>, <code>FlowRetryPolicy</code>, <code>FlowRunCheckpoint</code>, <code>FlowRunEvent</code>, <code>FlowRunRequest</code>, <code>FlowRuntime</code>, <code>FlowRuntimeDependencies</code>, <code>FlowRuntimeStorePort</code>, <code>FlowSecretCreateInput</code>, <code>FlowSecretMetadata</code>, <code>FlowSecretRevokeInput</code>, <code>FlowSecurityActor</code>, <code>FlowSecurityApproval</code>, <code>FlowSecurityAuditEvent</code>, <code>FlowSecurityAuditPort</code>, <code>FlowSecurityError</code>, <code>FlowSecurityGrant</code>, <code>FlowSecurityOperation</code>, <code>FlowSecurityOperationIdentity</code>, <code>FlowSecurityPermit</code>, <code>FlowSecurityPort</code>, <code>FlowSecurityTarget</code>, <code>FlowWorkerOutcome</code>, <code>FlowWorkerResult</code>, <code>FlowWorkflowRevision</code>, <code>InMemoryFlowObservability</code>, <code>InMemoryFlowPersistenceAdapter</code>, <code>InMemoryFlowRuntimeStore</code>, <code>isCronDueAt</code></p>
   </article><article class="item" data-search="src/mcp.ts createMcpAgentToolAdapter createMcpToolRegistry McpProviderDefinition McpToolInvocation McpToolMetadata McpToolPermission McpToolRegistry McpToolResult McpTrustedStdioProvider">
     <h3>src/mcp.ts</h3>
     <p class="muted">Referenced module</p>
@@ -747,11 +761,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/headless.ts</code>, <code>src/types/security.ts</code></p>
     <p><strong>Exports:</strong> <code>FlowDefinitionRef</code>, <code>FlowDurableEffectPort</code>, <code>FlowDurableEffectResult</code>, <code>FlowDurableRun</code>, <code>FlowDurableWork</code>, <code>FlowOutboxRecord</code>, <code>FlowRetryPolicy</code>, <code>FlowRunCheckpoint</code>, <code>FlowWorkerOutcome</code>, <code>FlowWorkerResult</code></p>
-  </article><article class="item" data-search="src/types/execution.ts src/types/security.ts FlowClock FlowCompiledGraph FlowExecutionResult FlowNodeEffect FlowNodeEffectIdentity FlowNodeOperation FlowNodeOperationResult FlowNodeRegistry FlowRunRequest">
+  </article><article class="item" data-search="src/types/execution.ts src/types/security.ts FlowCapabilityRegistryPort FlowCapabilityResolverPort FlowClock FlowCompiledGraph FlowExecutionResult FlowNodeEffect FlowNodeEffectIdentity FlowNodeOperation FlowNodeOperationResolver FlowNodeOperationResult FlowNodeRegistry FlowRunRequest">
     <h3>src/types/execution.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/security.ts</code></p>
-    <p><strong>Exports:</strong> <code>FlowClock</code>, <code>FlowCompiledGraph</code>, <code>FlowExecutionResult</code>, <code>FlowNodeEffect</code>, <code>FlowNodeEffectIdentity</code>, <code>FlowNodeOperation</code>, <code>FlowNodeOperationResult</code>, <code>FlowNodeRegistry</code>, <code>FlowRunRequest</code></p>
+    <p><strong>Exports:</strong> <code>FlowCapabilityRegistryPort</code>, <code>FlowCapabilityResolverPort</code>, <code>FlowClock</code>, <code>FlowCompiledGraph</code>, <code>FlowExecutionResult</code>, <code>FlowNodeEffect</code>, <code>FlowNodeEffectIdentity</code>, <code>FlowNodeOperation</code>, <code>FlowNodeOperationResolver</code>, <code>FlowNodeOperationResult</code>, <code>FlowNodeRegistry</code>, <code>FlowRunRequest</code></p>
   </article><article class="item" data-search="src/types/headless.ts src/features/execution/ports/FlowPersistencePort.ts src/types/execution.ts src/types/security.ts FlowApprovalAvailability FlowAuditRecord FlowHttpAccessPort FlowHttpAuthenticatorPort FlowObservabilityPort FlowResourceScope FlowRunEvent FlowRuntime FlowRuntimeDependencies FlowRuntimeStorePort FlowWorkflowRevision">
     <h3>src/types/headless.ts</h3>
     <p class="muted">Referenced module</p>
@@ -861,17 +875,17 @@
             </section>
             <section>
               <h3>src/features/execution/application/executeFlowAsync.ts</h3>
-              <article class="item" id="symbol-executeflowasync" data-search="executeFlowAsync  value src/features/execution/application/executeFlowAsync.ts Execute a compiled graph in deterministic order within one process. FlowClock FlowCompiledGraph FlowExecutionResult FlowNodeOperation FlowRunRequest (graph: FlowCompiledGraph, registry: Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;, request: FlowRunRequest, clock?: FlowClock) =&gt; Promise&lt;FlowExecutionResult&gt;">
+              <article class="item" id="symbol-executeflowasync" data-search="executeFlowAsync  value src/features/execution/application/executeFlowAsync.ts Execute a compiled graph in deterministic order within one process. FlowClock FlowCompiledGraph FlowExecutionResult FlowNodeOperationResolver FlowRunRequest (graph: FlowCompiledGraph, resolver: FlowNodeOperationResolver, request: FlowRunRequest, clock?: FlowClock) =&gt; Promise&lt;FlowExecutionResult&gt;">
     <h4>executeFlowAsync</h4>
     
-    <p class="muted">value • <code>src/features/execution/application/executeFlowAsync.ts:21:14</code></p>
+    <p class="muted">value • <code>src/features/execution/application/executeFlowAsync.ts:22:14</code></p>
     <p>Execute a compiled graph in deterministic order within one process.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowClock</li><li class="chip">FlowCompiledGraph</li><li class="chip">FlowExecutionResult</li><li class="chip">FlowNodeOperation</li><li class="chip">FlowRunRequest</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowClock</li><li class="chip">FlowCompiledGraph</li><li class="chip">FlowExecutionResult</li><li class="chip">FlowNodeOperationResolver</li><li class="chip">FlowRunRequest</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(graph: FlowCompiledGraph, registry: Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;, request: FlowRunRequest, clock?: FlowClock) =&gt; Promise&lt;FlowExecutionResult&gt;</pre>
+        <pre>(graph: FlowCompiledGraph, resolver: FlowNodeOperationResolver, request: FlowRunRequest, clock?: FlowClock) =&gt; Promise&lt;FlowExecutionResult&gt;</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -886,13 +900,13 @@
                         <td>yes</td>
                         <td></td>
                       </tr><tr>
-                        <td><code>registry</code></td>
-                        <td><code>Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;</code></td>
+                        <td><code>request</code></td>
+                        <td><code>FlowRunRequest</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr><tr>
-                        <td><code>request</code></td>
-                        <td><code>FlowRunRequest</code></td>
+                        <td><code>resolver</code></td>
+                        <td><code>FlowNodeOperationResolver</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -944,17 +958,17 @@
             </section>
             <section>
               <h3>src/features/execution/domain/compileFlowGraph.ts</h3>
-              <article class="item" id="symbol-compileflowgraph" data-search="compileFlowGraph  value src/features/execution/domain/compileFlowGraph.ts Compile a valid acyclic graph into deterministic execution order. FlowCompiledGraph FlowNodeOperation (definition: FlowDefinition, registry: Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;) =&gt; FlowCompiledGraph">
+              <article class="item" id="symbol-compileflowgraph" data-search="compileFlowGraph  value src/features/execution/domain/compileFlowGraph.ts Compile a valid acyclic graph into deterministic execution order. FlowCompiledGraph FlowNodeOperationResolver (definition: FlowDefinition, resolver: FlowNodeOperationResolver) =&gt; FlowCompiledGraph">
     <h4>compileFlowGraph</h4>
     
-    <p class="muted">value • <code>src/features/execution/domain/compileFlowGraph.ts:6:14</code></p>
+    <p class="muted">value • <code>src/features/execution/domain/compileFlowGraph.ts:7:14</code></p>
     <p>Compile a valid acyclic graph into deterministic execution order.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowCompiledGraph</li><li class="chip">FlowNodeOperation</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowCompiledGraph</li><li class="chip">FlowNodeOperationResolver</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(definition: FlowDefinition, registry: Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;) =&gt; FlowCompiledGraph</pre>
+        <pre>(definition: FlowDefinition, resolver: FlowNodeOperationResolver) =&gt; FlowCompiledGraph</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -964,8 +978,8 @@
                         <td>yes</td>
                         <td></td>
                       </tr><tr>
-                        <td><code>registry</code></td>
-                        <td><code>Readonly&lt;Record&lt;string, import(&quot;../../../index.js&quot;).FlowNodeOperation&gt;&gt;</code></td>
+                        <td><code>resolver</code></td>
+                        <td><code>FlowNodeOperationResolver</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -978,19 +992,19 @@
             </section>
             <section>
               <h3>src/features/execution/domain/createDefaultNodeRegistry.ts</h3>
-              <article class="item" id="symbol-createdefaultnoderegistry" data-search="createDefaultNodeRegistry  value src/features/execution/domain/createDefaultNodeRegistry.ts Create the built-in operations that have no provider or host dependency. FlowNodeOperation () =&gt; Readonly&lt;Record&lt;string, FlowNodeOperation&gt;&gt;">
+              <article class="item" id="symbol-createdefaultnoderegistry" data-search="createDefaultNodeRegistry  value src/features/execution/domain/createDefaultNodeRegistry.ts Create the built-in operations that have no provider or host dependency. FlowNodeOperationResolver () =&gt; FlowNodeOperationResolver">
     <h4>createDefaultNodeRegistry</h4>
     
-    <p class="muted">value • <code>src/features/execution/domain/createDefaultNodeRegistry.ts:6:14</code></p>
+    <p class="muted">value • <code>src/features/execution/domain/createDefaultNodeRegistry.ts:8:14</code></p>
     <p>Create the built-in operations that have no provider or host dependency.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowNodeOperation</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowNodeOperationResolver</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>() =&gt; Readonly&lt;Record&lt;string, FlowNodeOperation&gt;&gt;</pre>
+        <pre>() =&gt; FlowNodeOperationResolver</pre>
         
-        <p><strong>Returns:</strong> <code>Readonly&lt;Record&lt;string, FlowNodeOperation&gt;&gt;</code></p>
+        <p><strong>Returns:</strong> <code>FlowNodeOperationResolver</code></p>
       </div>
     
   </article>
@@ -1025,6 +1039,35 @@
                 </tbody>
               </table>
         <p><strong>Returns:</strong> <code>FlowDurableRun</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/execution/domain/createFlowNodeOperationResolver.ts</h3>
+              <article class="item" id="symbol-createflownodeoperationresolver" data-search="createFlowNodeOperationResolver  value src/features/execution/domain/createFlowNodeOperationResolver.ts  FlowCapabilityRegistryPort FlowCapabilityResolverPort FlowNodeOperationResolver (dependencies: { readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }) =&gt; FlowNodeOperationResolver">
+    <h4>createFlowNodeOperationResolver</h4>
+    
+    <p class="muted">value • <code>src/features/execution/domain/createFlowNodeOperationResolver.ts:11:14</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowCapabilityRegistryPort</li><li class="chip">FlowCapabilityResolverPort</li><li class="chip">FlowNodeOperationResolver</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(dependencies: { readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }) =&gt; FlowNodeOperationResolver</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>dependencies</code></td>
+                        <td><code>{ readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }</code></td>
+                        <td>yes</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>FlowNodeOperationResolver</code></p>
       </div>
     
   </article>
@@ -1811,10 +1854,52 @@
             </section>
             <section>
               <h3>src/types/execution.ts</h3>
-              <article class="item" id="symbol-flowclock" data-search="FlowClock  type src/types/execution.ts ">
+              <article class="item" id="symbol-flowcapabilityregistryport" data-search="FlowCapabilityRegistryPort  type src/types/execution.ts ">
+    <h4>FlowCapabilityRegistryPort</h4>
+    
+    <p class="muted">type • <code>src/types/execution.ts:57:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>getCapability</code></td>
+            <td>property</td>
+            <td><code>(node: FlowNode) =&gt; unknown</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-flowcapabilityresolverport" data-search="FlowCapabilityResolverPort  type src/types/execution.ts  FlowNodeOperation">
+    <h4>FlowCapabilityResolverPort</h4>
+    
+    <p class="muted">type • <code>src/types/execution.ts:61:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowNodeOperation</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>getExecutor</code></td>
+            <td>property</td>
+            <td><code>(capability: Capability) =&gt; FlowNodeOperation | undefined</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-flowclock" data-search="FlowClock  type src/types/execution.ts ">
     <h4>FlowClock</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:14:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:15:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1835,7 +1920,7 @@
   </article><article class="item" id="symbol-flowcompiledgraph" data-search="FlowCompiledGraph  type src/types/execution.ts ">
     <h4>FlowCompiledGraph</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:56:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:68:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1868,7 +1953,7 @@
   </article><article class="item" id="symbol-flowexecutionresult" data-search="FlowExecutionResult  type src/types/execution.ts ">
     <h4>FlowExecutionResult</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:69:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:81:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1889,7 +1974,7 @@
   </article><article class="item" id="symbol-flownodeeffect" data-search="FlowNodeEffect  unknown src/types/execution.ts ">
     <h4>FlowNodeEffect</h4>
     
-    <p class="muted">unknown • <code>src/types/execution.ts:25:1</code></p>
+    <p class="muted">unknown • <code>src/types/execution.ts:26:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1899,7 +1984,7 @@
   </article><article class="item" id="symbol-flownodeeffectidentity" data-search="FlowNodeEffectIdentity  type src/types/execution.ts ">
     <h4>FlowNodeEffectIdentity</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:21:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:22:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1920,7 +2005,7 @@
   </article><article class="item" id="symbol-flownodeoperation" data-search="FlowNodeOperation  type src/types/execution.ts  FlowNodeEffect FlowNodeEffectIdentity FlowNodeOperationResult">
     <h4>FlowNodeOperation</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:35:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:36:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1950,10 +2035,20 @@
           </tr>
     </tbody>
   </table>
+  </article><article class="item" id="symbol-flownodeoperationresolver" data-search="FlowNodeOperationResolver  unknown src/types/execution.ts ">
+    <h4>FlowNodeOperationResolver</h4>
+    
+    <p class="muted">unknown • <code>src/types/execution.ts:66:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
   </article><article class="item" id="symbol-flownodeoperationresult" data-search="FlowNodeOperationResult  type src/types/execution.ts ">
     <h4>FlowNodeOperationResult</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:17:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:18:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1974,7 +2069,7 @@
   </article><article class="item" id="symbol-flownoderegistry" data-search="FlowNodeRegistry  unknown src/types/execution.ts ">
     <h4>FlowNodeRegistry</h4>
     
-    <p class="muted">unknown • <code>src/types/execution.ts:55:1</code></p>
+    <p class="muted">unknown • <code>src/types/execution.ts:65:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1984,7 +2079,7 @@
   </article><article class="item" id="symbol-flowrunrequest" data-search="FlowRunRequest  type src/types/execution.ts  FlowNodeEffectIdentity">
     <h4>FlowRunRequest</h4>
     
-    <p class="muted">type • <code>src/types/execution.ts:61:1</code></p>
+    <p class="muted">type • <code>src/types/execution.ts:73:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2345,14 +2440,14 @@
           </tr>
     </tbody>
   </table>
-  </article><article class="item" id="symbol-flowruntimedependencies" data-search="FlowRuntimeDependencies  type src/types/headless.ts  FlowClock FlowNodeOperation FlowObservabilityPort FlowPersistencePort FlowRuntimeStorePort FlowSecurityPort">
+  </article><article class="item" id="symbol-flowruntimedependencies" data-search="FlowRuntimeDependencies  type src/types/headless.ts  FlowClock FlowNodeOperationResolver FlowObservabilityPort FlowPersistencePort FlowRuntimeStorePort FlowSecurityPort">
     <h4>FlowRuntimeDependencies</h4>
     
     <p class="muted">type • <code>src/types/headless.ts:137:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
-    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowClock</li><li class="chip">FlowNodeOperation</li><li class="chip">FlowObservabilityPort</li><li class="chip">FlowPersistencePort</li><li class="chip">FlowRuntimeStorePort</li><li class="chip">FlowSecurityPort</li></ul></div>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">FlowClock</li><li class="chip">FlowNodeOperationResolver</li><li class="chip">FlowObservabilityPort</li><li class="chip">FlowPersistencePort</li><li class="chip">FlowRuntimeStorePort</li><li class="chip">FlowSecurityPort</li></ul></div>
     
     <table>
     <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
@@ -2366,7 +2461,7 @@
           </tr><tr>
             <td><code>nodeRegistry</code></td>
             <td>property</td>
-            <td><code>Readonly&lt;Record&lt;string, import(&quot;./execution.js&quot;).FlowNodeOperation&gt;&gt;</code></td>
+            <td><code>FlowNodeOperationResolver</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -3206,6 +3301,7 @@
   module_src_features_execution_application_executeFlowAsync_ts[&quot;src/features/execution/application/executeFlowAsync.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
+  module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_types_execution_ts
@@ -3225,13 +3321,18 @@
   module_src_features_execution_domain_calculateRetryDueAt_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createDefaultNodeRegistry_ts
+  module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createDurableRun_ts
   module_src_features_execution_domain_createDurableRun_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
+  package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createRetryWork_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_features_execution_domain_calculateRetryDueAt_ts
@@ -3272,6 +3373,7 @@
   package__ankhorage_flow -.-&gt; module_src_features_headless_adapters_toApprovalAvailabilityRecord_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts[&quot;src/features/headless/application/createDurableHeadlessWork.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
+  module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_execution_ts
   module_src_features_headless_application_createFlowRuntime_ts[&quot;src/features/headless/application/createFlowRuntime.ts&quot;]
@@ -3297,6 +3399,7 @@
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_types_durableExecution_ts
@@ -3492,6 +3595,7 @@
   module_src_features_execution_application_executeFlowAsync_ts[&quot;src/features/execution/application/executeFlowAsync.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
+  module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_types_execution_ts
@@ -3511,13 +3615,18 @@
   module_src_features_execution_domain_calculateRetryDueAt_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createDefaultNodeRegistry_ts
+  module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createDurableRun_ts
   module_src_features_execution_domain_createDurableRun_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
+  package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_execution_domain_createRetryWork_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_features_execution_domain_calculateRetryDueAt_ts
@@ -3558,6 +3667,7 @@
   package__ankhorage_flow -.-&gt; module_src_features_headless_adapters_toApprovalAvailabilityRecord_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts[&quot;src/features/headless/application/createDurableHeadlessWork.ts&quot;]
   package__ankhorage_flow -.-&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
+  module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_execution_ts
   module_src_features_headless_application_createFlowRuntime_ts[&quot;src/features/headless/application/createFlowRuntime.ts&quot;]
@@ -3583,6 +3693,7 @@
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_types_durableExecution_ts
@@ -3719,6 +3830,7 @@
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   module_src_features_execution_domain_isCronDueAt_ts[&quot;src/features/execution/domain/isCronDueAt.ts&quot;]
   module_src_features_execution_domain_planFlowNodeInput_ts[&quot;src/features/execution/domain/planFlowNodeInput.ts&quot;]
@@ -3803,6 +3915,7 @@
   module_src_features_execution_application_createDurableRunAsync_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_application_createDurableRunAsync_ts --&gt; module_src_types_headless_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
+  module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_types_execution_ts
@@ -3814,9 +3927,12 @@
   module_src_features_execution_application_runDurableWorkerAsync_ts --&gt; module_src_types_security_ts
   module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_domain_calculateRetryDueAt_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_types_execution_ts
+  module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDurableRun_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_features_execution_domain_calculateRetryDueAt_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_execution_domain_planFlowNodeInput_ts --&gt; module_src_features_execution_domain_structurallyEqual_ts
@@ -3831,6 +3947,7 @@
   module_src_features_headless_adapters_InMemoryFlowObservability_ts --&gt; module_src_types_headless_ts
   module_src_features_headless_adapters_InMemoryFlowRuntimeStore_ts --&gt; module_src_features_headless_adapters_toApprovalAvailabilityRecord_ts
   module_src_features_headless_adapters_InMemoryFlowRuntimeStore_ts --&gt; module_src_types_headless_ts
+  module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_execution_ts
   module_src_features_headless_application_createFlowRuntime_ts --&gt; module_src_features_execution_application_createDurableRunAsync_ts
@@ -3850,6 +3967,7 @@
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_types_durableExecution_ts
@@ -3933,6 +4051,7 @@
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   module_src_features_execution_domain_isCronDueAt_ts[&quot;src/features/execution/domain/isCronDueAt.ts&quot;]
   module_src_features_execution_domain_planFlowNodeInput_ts[&quot;src/features/execution/domain/planFlowNodeInput.ts&quot;]
@@ -4017,6 +4136,7 @@
   module_src_features_execution_application_createDurableRunAsync_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_application_createDurableRunAsync_ts --&gt; module_src_types_headless_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
+  module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_application_executeFlowAsync_ts --&gt; module_src_types_execution_ts
@@ -4028,9 +4148,12 @@
   module_src_features_execution_application_runDurableWorkerAsync_ts --&gt; module_src_types_security_ts
   module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts --&gt; module_src_features_execution_domain_validateFlowDataSchema_ts
   module_src_features_execution_domain_calculateRetryDueAt_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; module_src_types_execution_ts
+  module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createDurableRun_ts --&gt; module_src_types_durableExecution_ts
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; module_src_types_execution_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_features_execution_domain_calculateRetryDueAt_ts
   module_src_features_execution_domain_createRetryWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_execution_domain_planFlowNodeInput_ts --&gt; module_src_features_execution_domain_structurallyEqual_ts
@@ -4045,6 +4168,7 @@
   module_src_features_headless_adapters_InMemoryFlowObservability_ts --&gt; module_src_types_headless_ts
   module_src_features_headless_adapters_InMemoryFlowRuntimeStore_ts --&gt; module_src_features_headless_adapters_toApprovalAvailabilityRecord_ts
   module_src_features_headless_adapters_InMemoryFlowRuntimeStore_ts --&gt; module_src_types_headless_ts
+  module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_durableExecution_ts
   module_src_features_headless_application_createDurableHeadlessWork_ts --&gt; module_src_types_execution_ts
   module_src_features_headless_application_createFlowRuntime_ts --&gt; module_src_features_execution_application_createDurableRunAsync_ts
@@ -4064,6 +4188,7 @@
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_application_executeFlowAsync_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_assertFlowGraphSchemasSupported_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_compileFlowGraph_ts
+  module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_createFlowNodeOperationResolver_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_execution_domain_planFlowNodeInput_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_features_headless_application_createDurableHeadlessWork_ts
   module_src_features_headless_application_executeDurableHeadlessStepAsync_ts --&gt; module_src_types_durableExecution_ts
@@ -4149,6 +4274,7 @@
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   module_src_features_execution_domain_isCronDueAt_ts[&quot;src/features/execution/domain/isCronDueAt.ts&quot;]
   module_src_features_execution_domain_planFlowNodeInput_ts[&quot;src/features/execution/domain/planFlowNodeInput.ts&quot;]
@@ -4197,10 +4323,10 @@
   export_compileFlowGraph[&quot;compileFlowGraph&quot;]
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; export_compileFlowGraph
   export_compileFlowGraph -.-&gt; export_FlowCompiledGraph
-  export_compileFlowGraph -.-&gt; export_FlowNodeOperation
+  export_compileFlowGraph -.-&gt; export_FlowNodeOperationResolver
   export_createDefaultNodeRegistry[&quot;createDefaultNodeRegistry&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; export_createDefaultNodeRegistry
-  export_createDefaultNodeRegistry -.-&gt; export_FlowNodeOperation
+  export_createDefaultNodeRegistry -.-&gt; export_FlowNodeOperationResolver
   export_createDurableRun[&quot;createDurableRun&quot;]
   module_src_features_execution_domain_createDurableRun_ts --&gt; export_createDurableRun
   export_createDurableRun -.-&gt; export_FlowDefinitionRef
@@ -4211,6 +4337,11 @@
   export_createDurableRunAsync -.-&gt; export_FlowDefinitionRef
   export_createDurableRunAsync -.-&gt; export_FlowDurableRun
   export_createDurableRunAsync -.-&gt; export_FlowPersistencePort
+  export_createFlowNodeOperationResolver[&quot;createFlowNodeOperationResolver&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; export_createFlowNodeOperationResolver
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowCapabilityRegistryPort
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowCapabilityResolverPort
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowNodeOperationResolver
   export_createFlowRuntime[&quot;createFlowRuntime&quot;]
   module_src_features_headless_application_createFlowRuntime_ts --&gt; export_createFlowRuntime
   export_createFlowRuntime -.-&gt; export_FlowRuntime
@@ -4232,7 +4363,7 @@
   export_executeFlowAsync -.-&gt; export_FlowClock
   export_executeFlowAsync -.-&gt; export_FlowCompiledGraph
   export_executeFlowAsync -.-&gt; export_FlowExecutionResult
-  export_executeFlowAsync -.-&gt; export_FlowNodeOperation
+  export_executeFlowAsync -.-&gt; export_FlowNodeOperationResolver
   export_executeFlowAsync -.-&gt; export_FlowRunRequest
   export_FileFlowPersistenceAdapter[&quot;FileFlowPersistenceAdapter&quot;]
   module_src_features_execution_adapters_FileFlowPersistenceAdapter_ts --&gt; export_FileFlowPersistenceAdapter
@@ -4248,6 +4379,11 @@
   export_FlowApprovalStorePort -.-&gt; export_FlowSecurityOperationIdentity
   export_FlowAuditRecord[&quot;FlowAuditRecord&quot;]
   module_src_types_headless_ts --&gt; export_FlowAuditRecord
+  export_FlowCapabilityRegistryPort[&quot;FlowCapabilityRegistryPort&quot;]
+  module_src_types_execution_ts --&gt; export_FlowCapabilityRegistryPort
+  export_FlowCapabilityResolverPort[&quot;FlowCapabilityResolverPort&quot;]
+  module_src_types_execution_ts --&gt; export_FlowCapabilityResolverPort
+  export_FlowCapabilityResolverPort -.-&gt; export_FlowNodeOperation
   export_FlowClock[&quot;FlowClock&quot;]
   module_src_types_execution_ts --&gt; export_FlowClock
   export_FlowCompiledGraph[&quot;FlowCompiledGraph&quot;]
@@ -4288,6 +4424,8 @@
   export_FlowNodeOperation -.-&gt; export_FlowNodeEffect
   export_FlowNodeOperation -.-&gt; export_FlowNodeEffectIdentity
   export_FlowNodeOperation -.-&gt; export_FlowNodeOperationResult
+  export_FlowNodeOperationResolver[&quot;FlowNodeOperationResolver&quot;]
+  module_src_types_execution_ts --&gt; export_FlowNodeOperationResolver
   export_FlowNodeOperationResult[&quot;FlowNodeOperationResult&quot;]
   module_src_types_execution_ts --&gt; export_FlowNodeOperationResult
   export_FlowNodeRegistry[&quot;FlowNodeRegistry&quot;]
@@ -4331,7 +4469,7 @@
   export_FlowRuntimeDependencies[&quot;FlowRuntimeDependencies&quot;]
   module_src_types_headless_ts --&gt; export_FlowRuntimeDependencies
   export_FlowRuntimeDependencies -.-&gt; export_FlowClock
-  export_FlowRuntimeDependencies -.-&gt; export_FlowNodeOperation
+  export_FlowRuntimeDependencies -.-&gt; export_FlowNodeOperationResolver
   export_FlowRuntimeDependencies -.-&gt; export_FlowObservabilityPort
   export_FlowRuntimeDependencies -.-&gt; export_FlowPersistencePort
   export_FlowRuntimeDependencies -.-&gt; export_FlowRuntimeStorePort
@@ -4434,6 +4572,7 @@
   module_src_features_execution_domain_compileFlowGraph_ts[&quot;src/features/execution/domain/compileFlowGraph.ts&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts[&quot;src/features/execution/domain/createDefaultNodeRegistry.ts&quot;]
   module_src_features_execution_domain_createDurableRun_ts[&quot;src/features/execution/domain/createDurableRun.ts&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts[&quot;src/features/execution/domain/createFlowNodeOperationResolver.ts&quot;]
   module_src_features_execution_domain_createRetryWork_ts[&quot;src/features/execution/domain/createRetryWork.ts&quot;]
   module_src_features_execution_domain_isCronDueAt_ts[&quot;src/features/execution/domain/isCronDueAt.ts&quot;]
   module_src_features_execution_domain_planFlowNodeInput_ts[&quot;src/features/execution/domain/planFlowNodeInput.ts&quot;]
@@ -4482,10 +4621,10 @@
   export_compileFlowGraph[&quot;compileFlowGraph&quot;]
   module_src_features_execution_domain_compileFlowGraph_ts --&gt; export_compileFlowGraph
   export_compileFlowGraph -.-&gt; export_FlowCompiledGraph
-  export_compileFlowGraph -.-&gt; export_FlowNodeOperation
+  export_compileFlowGraph -.-&gt; export_FlowNodeOperationResolver
   export_createDefaultNodeRegistry[&quot;createDefaultNodeRegistry&quot;]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --&gt; export_createDefaultNodeRegistry
-  export_createDefaultNodeRegistry -.-&gt; export_FlowNodeOperation
+  export_createDefaultNodeRegistry -.-&gt; export_FlowNodeOperationResolver
   export_createDurableRun[&quot;createDurableRun&quot;]
   module_src_features_execution_domain_createDurableRun_ts --&gt; export_createDurableRun
   export_createDurableRun -.-&gt; export_FlowDefinitionRef
@@ -4496,6 +4635,11 @@
   export_createDurableRunAsync -.-&gt; export_FlowDefinitionRef
   export_createDurableRunAsync -.-&gt; export_FlowDurableRun
   export_createDurableRunAsync -.-&gt; export_FlowPersistencePort
+  export_createFlowNodeOperationResolver[&quot;createFlowNodeOperationResolver&quot;]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --&gt; export_createFlowNodeOperationResolver
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowCapabilityRegistryPort
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowCapabilityResolverPort
+  export_createFlowNodeOperationResolver -.-&gt; export_FlowNodeOperationResolver
   export_createFlowRuntime[&quot;createFlowRuntime&quot;]
   module_src_features_headless_application_createFlowRuntime_ts --&gt; export_createFlowRuntime
   export_createFlowRuntime -.-&gt; export_FlowRuntime
@@ -4517,7 +4661,7 @@
   export_executeFlowAsync -.-&gt; export_FlowClock
   export_executeFlowAsync -.-&gt; export_FlowCompiledGraph
   export_executeFlowAsync -.-&gt; export_FlowExecutionResult
-  export_executeFlowAsync -.-&gt; export_FlowNodeOperation
+  export_executeFlowAsync -.-&gt; export_FlowNodeOperationResolver
   export_executeFlowAsync -.-&gt; export_FlowRunRequest
   export_FileFlowPersistenceAdapter[&quot;FileFlowPersistenceAdapter&quot;]
   module_src_features_execution_adapters_FileFlowPersistenceAdapter_ts --&gt; export_FileFlowPersistenceAdapter
@@ -4533,6 +4677,11 @@
   export_FlowApprovalStorePort -.-&gt; export_FlowSecurityOperationIdentity
   export_FlowAuditRecord[&quot;FlowAuditRecord&quot;]
   module_src_types_headless_ts --&gt; export_FlowAuditRecord
+  export_FlowCapabilityRegistryPort[&quot;FlowCapabilityRegistryPort&quot;]
+  module_src_types_execution_ts --&gt; export_FlowCapabilityRegistryPort
+  export_FlowCapabilityResolverPort[&quot;FlowCapabilityResolverPort&quot;]
+  module_src_types_execution_ts --&gt; export_FlowCapabilityResolverPort
+  export_FlowCapabilityResolverPort -.-&gt; export_FlowNodeOperation
   export_FlowClock[&quot;FlowClock&quot;]
   module_src_types_execution_ts --&gt; export_FlowClock
   export_FlowCompiledGraph[&quot;FlowCompiledGraph&quot;]
@@ -4573,6 +4722,8 @@
   export_FlowNodeOperation -.-&gt; export_FlowNodeEffect
   export_FlowNodeOperation -.-&gt; export_FlowNodeEffectIdentity
   export_FlowNodeOperation -.-&gt; export_FlowNodeOperationResult
+  export_FlowNodeOperationResolver[&quot;FlowNodeOperationResolver&quot;]
+  module_src_types_execution_ts --&gt; export_FlowNodeOperationResolver
   export_FlowNodeOperationResult[&quot;FlowNodeOperationResult&quot;]
   module_src_types_execution_ts --&gt; export_FlowNodeOperationResult
   export_FlowNodeRegistry[&quot;FlowNodeRegistry&quot;]
@@ -4616,7 +4767,7 @@
   export_FlowRuntimeDependencies[&quot;FlowRuntimeDependencies&quot;]
   module_src_types_headless_ts --&gt; export_FlowRuntimeDependencies
   export_FlowRuntimeDependencies -.-&gt; export_FlowClock
-  export_FlowRuntimeDependencies -.-&gt; export_FlowNodeOperation
+  export_FlowRuntimeDependencies -.-&gt; export_FlowNodeOperationResolver
   export_FlowRuntimeDependencies -.-&gt; export_FlowObservabilityPort
   export_FlowRuntimeDependencies -.-&gt; export_FlowPersistencePort
   export_FlowRuntimeDependencies -.-&gt; export_FlowRuntimeStorePort
@@ -4689,46 +4840,22 @@
   module_src_features_execution_domain_isCronDueAt_ts --&gt; export_isCronDueAt
 </pre>
     </details>
-  </article><article class="item" data-search="compileFlowGraph sequence diagrams/sequences/compile-flow-graph.mmd">
-    <h3>compileFlowGraph sequence</h3>
-    <p class="muted"><code>diagrams/sequences/compile-flow-graph.mmd</code></p>
+  </article><article class="item" data-search="createDefaultNodeRegistry sequence diagrams/sequences/create-default-node-registry.mmd">
+    <h3>createDefaultNodeRegistry sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-default-node-registry.mmd</code></p>
     <div class="mermaid">sequenceDiagram
-  participant participant_assertNodeIsExecutable as assertNodeIsExecutable
-  participant participant_assertPort as assertPort
-  participant participant_compileFlowGraph as compileFlowGraph
-  participant participant_indexEdges as indexEdges
-  participant participant_indexNodes as indexNodes
-  participant participant_orderNodes as orderNodes
-  participant_compileFlowGraph-&gt;&gt;participant_indexNodes: indexNodes()
-  participant_indexNodes--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_indexEdges: indexEdges()
-  participant_indexEdges-&gt;&gt;participant_assertPort: assertPort()
-  participant_assertPort--&gt;&gt;participant_indexEdges: return
-  participant_indexEdges--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_assertNodeIsExecutable: assertNodeIsExecutable()
-  participant_assertNodeIsExecutable--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_orderNodes: orderNodes()
-  participant_orderNodes--&gt;&gt;participant_compileFlowGraph: return
+  participant participant_createDefaultNodeRegistry as createDefaultNodeRegistry
+  participant participant_createFlowNodeOperationResolver as createFlowNodeOperationResolver
+  participant_createDefaultNodeRegistry-&gt;&gt;participant_createFlowNodeOperationResolver: createFlowNodeOperationResolver()
+  participant_createFlowNodeOperationResolver--&gt;&gt;participant_createDefaultNodeRegistry: return
 </div>
     <details>
       <summary>View Mermaid source</summary>
       <pre>sequenceDiagram
-  participant participant_assertNodeIsExecutable as assertNodeIsExecutable
-  participant participant_assertPort as assertPort
-  participant participant_compileFlowGraph as compileFlowGraph
-  participant participant_indexEdges as indexEdges
-  participant participant_indexNodes as indexNodes
-  participant participant_orderNodes as orderNodes
-  participant_compileFlowGraph-&gt;&gt;participant_indexNodes: indexNodes()
-  participant_indexNodes--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_indexEdges: indexEdges()
-  participant_indexEdges-&gt;&gt;participant_assertPort: assertPort()
-  participant_assertPort--&gt;&gt;participant_indexEdges: return
-  participant_indexEdges--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_assertNodeIsExecutable: assertNodeIsExecutable()
-  participant_assertNodeIsExecutable--&gt;&gt;participant_compileFlowGraph: return
-  participant_compileFlowGraph-&gt;&gt;participant_orderNodes: orderNodes()
-  participant_orderNodes--&gt;&gt;participant_compileFlowGraph: return
+  participant participant_createDefaultNodeRegistry as createDefaultNodeRegistry
+  participant participant_createFlowNodeOperationResolver as createFlowNodeOperationResolver
+  participant_createDefaultNodeRegistry-&gt;&gt;participant_createFlowNodeOperationResolver: createFlowNodeOperationResolver()
+  participant_createFlowNodeOperationResolver--&gt;&gt;participant_createDefaultNodeRegistry: return
 </pre>
     </details>
   </article><article class="item" data-search="createFlowRuntime sequence diagrams/sequences/create-flow-runtime.mmd">
@@ -4765,78 +4892,6 @@
   participant participant_createRetryWork as createRetryWork
   participant_createRetryWork-&gt;&gt;participant_calculateRetryDueAt: calculateRetryDueAt()
   participant_calculateRetryDueAt--&gt;&gt;participant_createRetryWork: return
-</pre>
-    </details>
-  </article><article class="item" data-search="FileFlowPersistenceAdapter sequence diagrams/sequences/file-flow-persistence-adapter.mmd">
-    <h3>FileFlowPersistenceAdapter sequence</h3>
-    <p class="muted"><code>diagrams/sequences/file-flow-persistence-adapter.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_createFileFlowPersistenceSupport as createFileFlowPersistenceSupport
-  participant participant_createSerializedCall as createSerializedCall
-  participant participant_FileFlowPersistenceAdapter as FileFlowPersistenceAdapter
-  participant participant_getSerializedCall as getSerializedCall
-  participant participant_resolve as resolve
-  participant_FileFlowPersistenceAdapter-&gt;&gt;participant_resolve: resolve()
-  participant_resolve--&gt;&gt;participant_FileFlowPersistenceAdapter: return
-  participant_FileFlowPersistenceAdapter-&gt;&gt;participant_createFileFlowPersistenceSupport: createFileFlowPersistenceSupport()
-  participant_createFileFlowPersistenceSupport-&gt;&gt;participant_getSerializedCall: getSerializedCall()
-  participant_getSerializedCall-&gt;&gt;participant_createSerializedCall: createSerializedCall()
-  participant_createSerializedCall--&gt;&gt;participant_getSerializedCall: return
-  participant_getSerializedCall--&gt;&gt;participant_createFileFlowPersistenceSupport: return
-  participant_createFileFlowPersistenceSupport--&gt;&gt;participant_FileFlowPersistenceAdapter: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_createFileFlowPersistenceSupport as createFileFlowPersistenceSupport
-  participant participant_createSerializedCall as createSerializedCall
-  participant participant_FileFlowPersistenceAdapter as FileFlowPersistenceAdapter
-  participant participant_getSerializedCall as getSerializedCall
-  participant participant_resolve as resolve
-  participant_FileFlowPersistenceAdapter-&gt;&gt;participant_resolve: resolve()
-  participant_resolve--&gt;&gt;participant_FileFlowPersistenceAdapter: return
-  participant_FileFlowPersistenceAdapter-&gt;&gt;participant_createFileFlowPersistenceSupport: createFileFlowPersistenceSupport()
-  participant_createFileFlowPersistenceSupport-&gt;&gt;participant_getSerializedCall: getSerializedCall()
-  participant_getSerializedCall-&gt;&gt;participant_createSerializedCall: createSerializedCall()
-  participant_createSerializedCall--&gt;&gt;participant_getSerializedCall: return
-  participant_getSerializedCall--&gt;&gt;participant_createFileFlowPersistenceSupport: return
-  participant_createFileFlowPersistenceSupport--&gt;&gt;participant_FileFlowPersistenceAdapter: return
-</pre>
-    </details>
-  </article><article class="item" data-search="FileFlowRuntimeStore sequence diagrams/sequences/file-flow-runtime-store.mmd">
-    <h3>FileFlowRuntimeStore sequence</h3>
-    <p class="muted"><code>diagrams/sequences/file-flow-runtime-store.mmd</code></p>
-    <div class="mermaid">sequenceDiagram
-  participant participant_createFileFlowPersistenceSupport as createFileFlowPersistenceSupport
-  participant participant_createSerializedCall as createSerializedCall
-  participant participant_FileFlowRuntimeStore as FileFlowRuntimeStore
-  participant participant_getSerializedCall as getSerializedCall
-  participant participant_resolve as resolve
-  participant_FileFlowRuntimeStore-&gt;&gt;participant_resolve: resolve()
-  participant_resolve--&gt;&gt;participant_FileFlowRuntimeStore: return
-  participant_FileFlowRuntimeStore-&gt;&gt;participant_createFileFlowPersistenceSupport: createFileFlowPersistenceSupport()
-  participant_createFileFlowPersistenceSupport-&gt;&gt;participant_getSerializedCall: getSerializedCall()
-  participant_getSerializedCall-&gt;&gt;participant_createSerializedCall: createSerializedCall()
-  participant_createSerializedCall--&gt;&gt;participant_getSerializedCall: return
-  participant_getSerializedCall--&gt;&gt;participant_createFileFlowPersistenceSupport: return
-  participant_createFileFlowPersistenceSupport--&gt;&gt;participant_FileFlowRuntimeStore: return
-</div>
-    <details>
-      <summary>View Mermaid source</summary>
-      <pre>sequenceDiagram
-  participant participant_createFileFlowPersistenceSupport as createFileFlowPersistenceSupport
-  participant participant_createSerializedCall as createSerializedCall
-  participant participant_FileFlowRuntimeStore as FileFlowRuntimeStore
-  participant participant_getSerializedCall as getSerializedCall
-  participant participant_resolve as resolve
-  participant_FileFlowRuntimeStore-&gt;&gt;participant_resolve: resolve()
-  participant_resolve--&gt;&gt;participant_FileFlowRuntimeStore: return
-  participant_FileFlowRuntimeStore-&gt;&gt;participant_createFileFlowPersistenceSupport: createFileFlowPersistenceSupport()
-  participant_createFileFlowPersistenceSupport-&gt;&gt;participant_getSerializedCall: getSerializedCall()
-  participant_getSerializedCall-&gt;&gt;participant_createSerializedCall: createSerializedCall()
-  participant_createSerializedCall--&gt;&gt;participant_getSerializedCall: return
-  participant_getSerializedCall--&gt;&gt;participant_createFileFlowPersistenceSupport: return
-  participant_createFileFlowPersistenceSupport--&gt;&gt;participant_FileFlowRuntimeStore: return
 </pre>
     </details>
   </article><article class="item" data-search="InMemoryFlowPersistenceAdapter sequence diagrams/sequences/in-memory-flow-persistence-adapter.mmd">
@@ -5476,52 +5531,52 @@
       <h2>src/features/execution/application/executeFlowAsync.ts</h2>
       <article class="item" data-search="executeFlowAsync src/features/execution/application/executeFlowAsync.ts Execute a compiled graph in deterministic order within one process.">
     <h3>executeFlowAsync</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:21:14</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:22:14</code></p>
     <p>Execute a compiled graph in deterministic order within one process.</p>
     
   </article><article class="item" data-search="executeNodesAsync src/features/execution/application/executeFlowAsync.ts Iterate compiled nodes in deterministic order until completion or cancellation.">
     <h3>executeNodesAsync</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:48:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:49:7</code></p>
     <p>Iterate compiled nodes in deterministic order until completion or cancellation.</p>
     
   </article><article class="item" data-search="executeAvailableNodeAsync src/features/execution/application/executeFlowAsync.ts Execute one node only when all of its required inputs were propagated.">
     <h3>executeAvailableNodeAsync</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:75:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:76:7</code></p>
     <p>Execute one node only when all of its required inputs were propagated.</p>
     
   </article><article class="item" data-search="executeNodeAsync src/features/execution/application/executeFlowAsync.ts Execute one node and convert failures to redaction-safe contract errors.">
     <h3>executeNodeAsync</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:100:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:101:7</code></p>
     <p>Execute one node and convert failures to redaction-safe contract errors.</p>
     
   </article><article class="item" data-search="createSucceededStep src/features/execution/application/executeFlowAsync.ts Create an immutable successful step snapshot.">
     <h3>createSucceededStep</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:152:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:153:7</code></p>
     <p>Create an immutable successful step snapshot.</p>
     
   </article><article class="item" data-search="createCancelledStep src/features/execution/application/executeFlowAsync.ts Create a terminal snapshot when cancellation occurs during asynchronous node execution.">
     <h3>createCancelledStep</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:170:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:171:7</code></p>
     <p>Create a terminal snapshot when cancellation occurs during asynchronous node execution.</p>
     
   </article><article class="item" data-search="assertOutputPorts src/features/execution/application/executeFlowAsync.ts Reject operation outputs that do not correspond to declared output ports.">
     <h3>assertOutputPorts</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:186:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:187:7</code></p>
     <p>Reject operation outputs that do not correspond to declared output ports.</p>
     
   </article><article class="item" data-search="assertPortSchemas src/features/execution/application/executeFlowAsync.ts Validate inline port values against their declared portable schemas.">
     <h3>assertPortSchemas</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:202:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:203:7</code></p>
     <p>Validate inline port values against their declared portable schemas.</p>
     
   </article><article class="item" data-search="asFlowError src/features/execution/application/executeFlowAsync.ts Translate host failures to structured contract errors without exposing arbitrary objects.">
     <h3>asFlowError</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:218:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:219:7</code></p>
     <p>Translate host failures to structured contract errors without exposing arbitrary objects.</p>
     
   </article><article class="item" data-search="createRun src/features/execution/application/executeFlowAsync.ts Build the immutable run result emitted by the single-process executor.">
     <h3>createRun</h3>
-    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:228:7</code></p>
+    <p class="muted"><code>src/features/execution/application/executeFlowAsync.ts:229:7</code></p>
     <p>Build the immutable run result emitted by the single-process executor.</p>
     
   </article>
@@ -5646,32 +5701,32 @@
       <h2>src/features/execution/domain/compileFlowGraph.ts</h2>
       <article class="item" data-search="compileFlowGraph src/features/execution/domain/compileFlowGraph.ts Compile a valid acyclic graph into deterministic execution order.">
     <h3>compileFlowGraph</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:6:14</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:7:14</code></p>
     <p>Compile a valid acyclic graph into deterministic execution order.</p>
     
   </article><article class="item" data-search="indexNodes src/features/execution/domain/compileFlowGraph.ts Index nodes while rejecting duplicate graph identifiers.">
     <h3>indexNodes</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:24:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:25:7</code></p>
     <p>Index nodes while rejecting duplicate graph identifiers.</p>
     
   </article><article class="item" data-search="indexEdges src/features/execution/domain/compileFlowGraph.ts Validate and group graph edges by their producing node.">
     <h3>indexEdges</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:32:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:33:7</code></p>
     <p>Validate and group graph edges by their producing node.</p>
     
   </article><article class="item" data-search="assertPort src/features/execution/domain/compileFlowGraph.ts Ensure a graph port exists exactly once with the expected direction.">
     <h3>assertPort</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:55:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:56:7</code></p>
     <p>Ensure a graph port exists exactly once with the expected direction.</p>
     
   </article><article class="item" data-search="assertNodeIsExecutable src/features/execution/domain/compileFlowGraph.ts Reject unknown operations and code capabilities before execution can begin.">
     <h3>assertNodeIsExecutable</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:66:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:67:7</code></p>
     <p>Reject unknown operations and code capabilities before execution can begin.</p>
     
   </article><article class="item" data-search="orderNodes src/features/execution/domain/compileFlowGraph.ts Produce stable topological order and reject cycles without an explicit bounded-loop contract.">
     <h3>orderNodes</h3>
-    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:79:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/compileFlowGraph.ts:80:7</code></p>
     <p>Produce stable topological order and reject cycles without an explicit bounded-loop contract.</p>
     
   </article>
@@ -5681,17 +5736,22 @@
       <h2>src/features/execution/domain/createDefaultNodeRegistry.ts</h2>
       <article class="item" data-search="createDefaultNodeRegistry src/features/execution/domain/createDefaultNodeRegistry.ts Create the built-in operations that have no provider or host dependency.">
     <h3>createDefaultNodeRegistry</h3>
-    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:6:14</code></p>
+    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:8:14</code></p>
     <p>Create the built-in operations that have no provider or host dependency.</p>
+    
+  </article><article class="item" data-search="capability src/features/execution/domain/createDefaultNodeRegistry.ts ">
+    <h3>capability</h3>
+    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:28:7</code></p>
+    <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="transformAsync src/features/execution/domain/createDefaultNodeRegistry.ts Copy configured inline or artifact values to matching output ports without evaluating code.">
     <h3>transformAsync</h3>
-    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:13:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:36:7</code></p>
     <p>Copy configured inline or artifact values to matching output ports without evaluating code.</p>
     
   </article><article class="item" data-search="isDataRef src/features/execution/domain/createDefaultNodeRegistry.ts Narrow a configuration value to data that may safely leave a node.">
     <h3>isDataRef</h3>
-    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:26:7</code></p>
+    <p class="muted"><code>src/features/execution/domain/createDefaultNodeRegistry.ts:49:7</code></p>
     <p>Narrow a configuration value to data that may safely leave a node.</p>
     
   </article>
@@ -5703,6 +5763,21 @@
     <h3>createDurableRun</h3>
     <p class="muted"><code>src/features/execution/domain/createDurableRun.ts:4:14</code></p>
     <p>Create a revision-zero run pinned permanently to one published flow definition.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-execution-domain-createflownodeoperationresolver-ts" class="view" data-view="src/features/execution/domain/createFlowNodeOperationResolver.ts" hidden>
+    <section class="panel">
+      <h2>src/features/execution/domain/createFlowNodeOperationResolver.ts</h2>
+      <article class="item" data-search="createFlowNodeOperationResolver src/features/execution/domain/createFlowNodeOperationResolver.ts ">
+    <h3>createFlowNodeOperationResolver</h3>
+    <p class="muted"><code>src/features/execution/domain/createFlowNodeOperationResolver.ts:11:14</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="resolveFlowNodeOperation src/features/execution/domain/createFlowNodeOperationResolver.ts ">
+    <h3>resolveFlowNodeOperation</h3>
+    <p class="muted"><code>src/features/execution/domain/createFlowNodeOperationResolver.ts:23:14</code></p>
+    <p class="empty">No description available.</p>
     
   </article>
     </section>
@@ -6296,12 +6371,12 @@
       <h2>src/features/headless/application/createDurableHeadlessWork.ts</h2>
       <article class="item" data-search="createDurableHeadlessWork src/features/headless/application/createDurableHeadlessWork.ts ">
     <h3>createDurableHeadlessWork</h3>
-    <p class="muted"><code>src/features/headless/application/createDurableHeadlessWork.ts:7:14</code></p>
+    <p class="muted"><code>src/features/headless/application/createDurableHeadlessWork.ts:8:14</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="nodeOperation src/features/headless/application/createDurableHeadlessWork.ts ">
     <h3>nodeOperation</h3>
-    <p class="muted"><code>src/features/headless/application/createDurableHeadlessWork.ts:50:7</code></p>
+    <p class="muted"><code>src/features/headless/application/createDurableHeadlessWork.ts:51:7</code></p>
     <p class="empty">No description available.</p>
     
   </article>
@@ -6386,32 +6461,32 @@
       <h2>src/features/headless/application/executeDurableHeadlessStepAsync.ts</h2>
       <article class="item" data-search="executeDurableHeadlessStepAsync src/features/headless/application/executeDurableHeadlessStepAsync.ts Execute one materialized graph node and persist the exact downstream branch plan with its checkpoint.">
     <h3>executeDurableHeadlessStepAsync</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:17:14</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:22:14</code></p>
     <p>Execute one materialized graph node and persist the exact downstream branch plan with its checkpoint.</p>
     
   </article><article class="item" data-search="executeStepAsync src/features/headless/application/executeDurableHeadlessStepAsync.ts ">
     <h3>executeStepAsync</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:67:7</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:72:7</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="planReadyWork src/features/headless/application/executeDurableHeadlessStepAsync.ts ">
     <h3>planReadyWork</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:113:7</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:120:7</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="completedFlow src/features/headless/application/executeDurableHeadlessStepAsync.ts ">
     <h3>completedFlow</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:144:7</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:151:7</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="mergeSteps src/features/headless/application/executeDurableHeadlessStepAsync.ts ">
     <h3>mergeSteps</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:155:7</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:162:7</code></p>
     <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="terminalStatus src/features/headless/application/executeDurableHeadlessStepAsync.ts ">
     <h3>terminalStatus</h3>
-    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:164:7</code></p>
+    <p class="muted"><code>src/features/headless/application/executeDurableHeadlessStepAsync.ts:171:7</code></p>
     <p class="empty">No description available.</p>
     
   </article>

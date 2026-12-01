@@ -1,5 +1,11 @@
 # @ankhorage/flow
 
+## 0.11.0
+
+### Minor Changes
+
+- bcf7cea: Execute registered canonical capabilities through injected descriptor registry and executor resolver ports, and synchronize the managed development tooling required to release them.
+
 ## 0.10.1
 
 ### Patch Changes

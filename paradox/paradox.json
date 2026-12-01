@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.10.1",
+      "value": "v0.11.0",
       "color": "cb3837"
     },
     {
@@ -67,6 +67,13 @@
   "usageEntries": [],
   "exampleCount": 0,
   "findings": [
+    {
+      "ruleId": "documentation.public-function.description",
+      "severity": "warning",
+      "message": "Exported function createFlowNodeOperationResolver has no documentation description.",
+      "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+      "line": 11
+    },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
@@ -346,6 +353,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/features/execution/domain/assertFlowGraphSchemasSupported.ts",
+        "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "src/features/execution/domain/planFlowNodeInput.ts",
         "src/features/execution/domain/validateFlowDataSchema.ts",
         "src/types/execution.ts"
@@ -393,6 +401,7 @@
       "path": "src/features/execution/domain/compileFlowGraph.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "src/types/execution.ts"
       ],
       "exports": [
@@ -403,6 +412,7 @@
       "path": "src/features/execution/domain/createDefaultNodeRegistry.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "src/types/execution.ts"
       ],
       "exports": [
@@ -417,6 +427,17 @@
       ],
       "exports": [
         "createDurableRun"
+      ]
+    },
+    {
+      "path": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/execution.ts"
+      ],
+      "exports": [
+        "createFlowNodeOperationResolver",
+        "resolveFlowNodeOperation"
       ]
     },
     {
@@ -541,6 +562,7 @@
       "path": "src/features/headless/application/createDurableHeadlessWork.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "src/types/durableExecution.ts",
         "src/types/execution.ts"
       ],
@@ -587,6 +609,7 @@
         "src/features/execution/application/executeFlowAsync.ts",
         "src/features/execution/domain/assertFlowGraphSchemasSupported.ts",
         "src/features/execution/domain/compileFlowGraph.ts",
+        "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "src/features/execution/domain/planFlowNodeInput.ts",
         "src/features/headless/application/createDurableHeadlessWork.ts",
         "src/types/durableExecution.ts",
@@ -761,6 +784,7 @@
         "createDefaultNodeRegistry",
         "createDurableRun",
         "createDurableRunAsync",
+        "createFlowNodeOperationResolver",
         "createFlowRuntime",
         "createFlowSecurityPort",
         "createRetryWork",
@@ -770,6 +794,8 @@
         "FlowApprovalAvailability",
         "FlowApprovalStorePort",
         "FlowAuditRecord",
+        "FlowCapabilityRegistryPort",
+        "FlowCapabilityResolverPort",
         "FlowClock",
         "FlowCompiledGraph",
         "FlowDefinitionRef",
@@ -783,6 +809,7 @@
         "FlowNodeEffect",
         "FlowNodeEffectIdentity",
         "FlowNodeOperation",
+        "FlowNodeOperationResolver",
         "FlowNodeOperationResult",
         "FlowNodeRegistry",
         "FlowObservabilityPort",
@@ -923,12 +950,15 @@
         "src/types/security.ts"
       ],
       "exports": [
+        "FlowCapabilityRegistryPort",
+        "FlowCapabilityResolverPort",
         "FlowClock",
         "FlowCompiledGraph",
         "FlowExecutionResult",
         "FlowNodeEffect",
         "FlowNodeEffectIdentity",
         "FlowNodeOperation",
+        "FlowNodeOperationResolver",
         "FlowNodeOperationResult",
         "FlowNodeRegistry",
         "FlowRunRequest"
@@ -1068,7 +1098,7 @@
       "modulePath": "src/features/execution/domain/compileFlowGraph.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 6,
+        "line": 7,
         "column": 14
       },
       "exportPaths": [
@@ -1076,11 +1106,11 @@
       ],
       "relatedSymbols": [
         "FlowCompiledGraph",
-        "FlowNodeOperation"
+        "FlowNodeOperationResolver"
       ],
       "signatures": [
         {
-          "label": "(definition: FlowDefinition, registry: Readonly<Record<string, import(\"../../../index.js\").FlowNodeOperation>>) => FlowCompiledGraph",
+          "label": "(definition: FlowDefinition, resolver: FlowNodeOperationResolver) => FlowCompiledGraph",
           "parameters": [
             {
               "name": "definition",
@@ -1089,8 +1119,8 @@
               "description": null
             },
             {
-              "name": "registry",
-              "type": "Readonly<Record<string, import(\"../../../index.js\").FlowNodeOperation>>",
+              "name": "resolver",
+              "type": "FlowNodeOperationResolver",
               "required": true,
               "description": null
             }
@@ -1113,20 +1143,20 @@
       "modulePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
-        "line": 6,
+        "line": 8,
         "column": 14
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "FlowNodeOperation"
+        "FlowNodeOperationResolver"
       ],
       "signatures": [
         {
-          "label": "() => Readonly<Record<string, FlowNodeOperation>>",
+          "label": "() => FlowNodeOperationResolver",
           "parameters": [],
-          "returnType": "Readonly<Record<string, FlowNodeOperation>>",
+          "returnType": "FlowNodeOperationResolver",
           "returnDescription": null
         }
       ],
@@ -1219,6 +1249,46 @@
             }
           ],
           "returnType": "Promise<FlowDurableRun>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createFlowNodeOperationResolver",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "value",
+      "modulePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+      "sourceLocation": {
+        "filePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "line": 11,
+        "column": 14
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "FlowCapabilityRegistryPort",
+        "FlowCapabilityResolverPort",
+        "FlowNodeOperationResolver"
+      ],
+      "signatures": [
+        {
+          "label": "(dependencies: { readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }) => FlowNodeOperationResolver",
+          "parameters": [
+            {
+              "name": "dependencies",
+              "type": "{ readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "FlowNodeOperationResolver",
           "returnDescription": null
         }
       ],
@@ -1369,7 +1439,7 @@
       "modulePath": "src/features/execution/application/executeFlowAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 21,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -1379,12 +1449,12 @@
         "FlowClock",
         "FlowCompiledGraph",
         "FlowExecutionResult",
-        "FlowNodeOperation",
+        "FlowNodeOperationResolver",
         "FlowRunRequest"
       ],
       "signatures": [
         {
-          "label": "(graph: FlowCompiledGraph, registry: Readonly<Record<string, import(\"../../../index.js\").FlowNodeOperation>>, request: FlowRunRequest, clock?: FlowClock) => Promise<FlowExecutionResult>",
+          "label": "(graph: FlowCompiledGraph, resolver: FlowNodeOperationResolver, request: FlowRunRequest, clock?: FlowClock) => Promise<FlowExecutionResult>",
           "parameters": [
             {
               "name": "clock",
@@ -1399,14 +1469,14 @@
               "description": null
             },
             {
-              "name": "registry",
-              "type": "Readonly<Record<string, import(\"../../../index.js\").FlowNodeOperation>>",
+              "name": "request",
+              "type": "FlowRunRequest",
               "required": true,
               "description": null
             },
             {
-              "name": "request",
-              "type": "FlowRunRequest",
+              "name": "resolver",
+              "type": "FlowNodeOperationResolver",
               "required": true,
               "description": null
             }
@@ -1644,6 +1714,68 @@
       "structuredRows": []
     },
     {
+      "name": "FlowCapabilityRegistryPort",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/execution.ts",
+      "sourceLocation": {
+        "filePath": "src/types/execution.ts",
+        "line": 57,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getCapability",
+          "kind": "property",
+          "type": "(node: FlowNode) => unknown",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "FlowCapabilityResolverPort",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/execution.ts",
+      "sourceLocation": {
+        "filePath": "src/types/execution.ts",
+        "line": 61,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "FlowNodeOperation"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "getExecutor",
+          "kind": "property",
+          "type": "(capability: Capability) => FlowNodeOperation | undefined",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "FlowClock",
       "title": null,
       "description": null,
@@ -1654,7 +1786,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -1684,7 +1816,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 56,
+        "line": 68,
         "column": 1
       },
       "exportPaths": [
@@ -2059,7 +2191,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 69,
+        "line": 81,
         "column": 1
       },
       "exportPaths": [
@@ -2160,7 +2292,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 25,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -2182,7 +2314,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -2212,7 +2344,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -2250,6 +2382,28 @@
       "structuredRows": []
     },
     {
+      "name": "FlowNodeOperationResolver",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/execution.ts",
+      "sourceLocation": {
+        "filePath": "src/types/execution.ts",
+        "line": 66,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "FlowNodeOperationResult",
       "title": null,
       "description": null,
@@ -2260,7 +2414,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -2290,7 +2444,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 55,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -2848,7 +3002,7 @@
       "modulePath": "src/types/execution.ts",
       "sourceLocation": {
         "filePath": "src/types/execution.ts",
-        "line": 61,
+        "line": 73,
         "column": 1
       },
       "exportPaths": [
@@ -3048,7 +3202,7 @@
       ],
       "relatedSymbols": [
         "FlowClock",
-        "FlowNodeOperation",
+        "FlowNodeOperationResolver",
         "FlowObservabilityPort",
         "FlowPersistencePort",
         "FlowRuntimeStorePort",
@@ -3066,7 +3220,7 @@
         {
           "name": "nodeRegistry",
           "kind": "property",
-          "type": "Readonly<Record<string, import(\"./execution.js\").FlowNodeOperation>>",
+          "type": "FlowNodeOperationResolver",
           "required": true,
           "description": null
         },
@@ -5260,7 +5414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 21,
+        "line": 22,
         "column": 14
       }
     },
@@ -5271,7 +5425,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 48,
+        "line": 49,
         "column": 7
       }
     },
@@ -5282,7 +5436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 75,
+        "line": 76,
         "column": 7
       }
     },
@@ -5293,7 +5447,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 100,
+        "line": 101,
         "column": 7
       }
     },
@@ -5304,7 +5458,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 152,
+        "line": 153,
         "column": 7
       }
     },
@@ -5315,7 +5469,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 170,
+        "line": 171,
         "column": 7
       }
     },
@@ -5326,7 +5480,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 186,
+        "line": 187,
         "column": 7
       }
     },
@@ -5337,7 +5491,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 202,
+        "line": 203,
         "column": 7
       }
     },
@@ -5348,7 +5502,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 218,
+        "line": 219,
         "column": 7
       }
     },
@@ -5359,7 +5513,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/application/executeFlowAsync.ts",
-        "line": 228,
+        "line": 229,
         "column": 7
       }
     },
@@ -5590,7 +5744,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 6,
+        "line": 7,
         "column": 14
       }
     },
@@ -5601,7 +5755,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 24,
+        "line": 25,
         "column": 7
       }
     },
@@ -5612,7 +5766,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 32,
+        "line": 33,
         "column": 7
       }
     },
@@ -5623,7 +5777,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 55,
+        "line": 56,
         "column": 7
       }
     },
@@ -5634,7 +5788,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 66,
+        "line": 67,
         "column": 7
       }
     },
@@ -5645,7 +5799,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-        "line": 79,
+        "line": 80,
         "column": 7
       }
     },
@@ -5656,8 +5810,19 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
-        "line": 6,
+        "line": 8,
         "column": 14
+      }
+    },
+    {
+      "name": "capability",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
+        "line": 28,
+        "column": 7
       }
     },
     {
@@ -5667,7 +5832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
-        "line": 13,
+        "line": 36,
         "column": 7
       }
     },
@@ -5678,7 +5843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
-        "line": 26,
+        "line": 49,
         "column": 7
       }
     },
@@ -5690,6 +5855,28 @@
       "sourceLocation": {
         "filePath": "src/features/execution/domain/createDurableRun.ts",
         "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "createFlowNodeOperationResolver",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "line": 11,
+        "column": 14
+      }
+    },
+    {
+      "name": "resolveFlowNodeOperation",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "line": 23,
         "column": 14
       }
     },
@@ -6866,7 +7053,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createDurableHeadlessWork.ts",
-        "line": 7,
+        "line": 8,
         "column": 14
       }
     },
@@ -6877,7 +7064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createDurableHeadlessWork.ts",
-        "line": 50,
+        "line": 51,
         "column": 7
       }
     },
@@ -7031,7 +7218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 17,
+        "line": 22,
         "column": 14
       }
     },
@@ -7042,7 +7229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 67,
+        "line": 72,
         "column": 7
       }
     },
@@ -7053,7 +7240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 113,
+        "line": 120,
         "column": 7
       }
     },
@@ -7064,7 +7251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 144,
+        "line": 151,
         "column": 7
       }
     },
@@ -7075,7 +7262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 155,
+        "line": 162,
         "column": 7
       }
     },
@@ -7086,7 +7273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
-        "line": 164,
+        "line": 171,
         "column": 7
       }
     },
@@ -8124,6 +8311,14 @@
     },
     {
       "kind": "export",
+      "name": "createFlowNodeOperationResolver",
+      "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+      "symbolName": "createFlowNodeOperationResolver",
+      "description": null,
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createFlowRuntime",
       "sourcePath": "src/features/headless/application/createFlowRuntime.ts",
       "symbolName": "createFlowRuntime",
@@ -8293,6 +8488,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/execution/domain/createDurableRun.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -8767,6 +8967,11 @@
       },
       {
         "fromPath": "src/features/execution/application/executeFlowAsync.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
+      },
+      {
+        "fromPath": "src/features/execution/application/executeFlowAsync.ts",
         "toPath": "src/features/execution/domain/planFlowNodeInput.ts",
         "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
       },
@@ -8821,14 +9026,29 @@
         "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
       },
       {
+        "fromPath": "src/features/execution/domain/compileFlowGraph.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
+      },
+      {
         "fromPath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
         "toPath": "src/types/execution.ts",
+        "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
+      },
+      {
+        "fromPath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
       },
       {
         "fromPath": "src/features/execution/domain/createDurableRun.ts",
         "toPath": "src/types/durableExecution.ts",
         "sourcePath": "src/features/execution/domain/createDurableRun.ts"
+      },
+      {
+        "fromPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
+        "toPath": "src/types/execution.ts",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
       },
       {
         "fromPath": "src/features/execution/domain/createRetryWork.ts",
@@ -8908,6 +9128,11 @@
       {
         "fromPath": "src/features/headless/application/createDurableHeadlessWork.ts",
         "toPath": "src/types/execution.ts",
+        "sourcePath": "src/features/headless/application/createDurableHeadlessWork.ts"
+      },
+      {
+        "fromPath": "src/features/headless/application/createDurableHeadlessWork.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "sourcePath": "src/features/headless/application/createDurableHeadlessWork.ts"
       },
       {
@@ -9003,6 +9228,11 @@
       {
         "fromPath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
         "toPath": "src/features/execution/domain/compileFlowGraph.ts",
+        "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
+      },
+      {
+        "fromPath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
+        "toPath": "src/features/execution/domain/createFlowNodeOperationResolver.ts",
         "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
       },
       {
@@ -10849,6 +11079,12 @@
       },
       {
         "fromSymbol": "executeNodeAsync",
+        "toSymbol": "resolveFlowNodeOperation",
+        "callExpression": "resolveFlowNodeOperation",
+        "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
+      },
+      {
+        "fromSymbol": "executeNodeAsync",
         "toSymbol": "executeAsync",
         "callExpression": "operation.executeAsync",
         "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
@@ -11232,10 +11468,52 @@
         "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
       },
       {
+        "fromSymbol": "assertNodeIsExecutable",
+        "toSymbol": "resolveFlowNodeOperation",
+        "callExpression": "resolveFlowNodeOperation",
+        "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
+      },
+      {
+        "fromSymbol": "createDefaultNodeRegistry",
+        "toSymbol": "createFlowNodeOperationResolver",
+        "callExpression": "createFlowNodeOperationResolver",
+        "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
+      },
+      {
+        "fromSymbol": "getCapability",
+        "toSymbol": "capability",
+        "callExpression": "capability",
+        "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
+      },
+      {
         "fromSymbol": "src/features/execution/domain/createDefaultNodeRegistry.ts",
         "toSymbol": "isDataRef",
         "callExpression": "isDataRef",
         "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "parseCapability",
+        "callExpression": "parseCapability",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "getCapability",
+        "callExpression": "dependencies.capabilityRegistry.getCapability",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "getExecutor",
+        "callExpression": "dependencies.capabilityResolver.getExecutor",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
+      },
+      {
+        "fromSymbol": "resolveFlowNodeOperation",
+        "toSymbol": "resolve",
+        "callExpression": "resolver.resolve",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
       },
       {
         "fromSymbol": "createRetryWork",
@@ -12444,6 +12722,12 @@
         "sourcePath": "src/features/headless/application/createDurableHeadlessWork.ts"
       },
       {
+        "fromSymbol": "nodeOperation",
+        "toSymbol": "resolveFlowNodeOperation",
+        "callExpression": "resolveFlowNodeOperation",
+        "sourcePath": "src/features/headless/application/createDurableHeadlessWork.ts"
+      },
+      {
         "fromSymbol": "createFlowRuntime",
         "toSymbol": "createHeadlessRunControl",
         "callExpression": "createHeadlessRunControl",
@@ -12907,6 +13191,12 @@
       },
       {
         "fromSymbol": "executeStepAsync",
+        "toSymbol": "resolveFlowNodeOperation",
+        "callExpression": "resolveFlowNodeOperation",
+        "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
+      },
+      {
+        "fromSymbol": "executeStepAsync",
         "toSymbol": "reconcileAsync",
         "callExpression": "operation.reconcileAsync",
         "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
@@ -12921,6 +13211,12 @@
         "fromSymbol": "executeStepAsync",
         "toSymbol": "compileFlowGraph",
         "callExpression": "compileFlowGraph",
+        "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
+      },
+      {
+        "fromSymbol": "resolve",
+        "toSymbol": "resolveFlowNodeOperation",
+        "callExpression": "resolveFlowNodeOperation",
         "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
       },
       {
@@ -13343,17 +13639,12 @@
       },
       {
         "fromSymbol": "executeFlowAsync",
-        "toType": "FlowNodeOperation",
+        "toType": "FlowNodeOperationResolver",
         "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
       },
       {
         "fromSymbol": "executeFlowAsync",
         "toType": "FlowRunRequest",
-        "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
-      },
-      {
-        "fromSymbol": "executeFlowAsync",
-        "toType": "Readonly",
         "sourcePath": "src/features/execution/application/executeFlowAsync.ts"
       },
       {
@@ -13373,22 +13664,12 @@
       },
       {
         "fromSymbol": "compileFlowGraph",
-        "toType": "FlowNodeOperation",
-        "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
-      },
-      {
-        "fromSymbol": "compileFlowGraph",
-        "toType": "Readonly",
+        "toType": "FlowNodeOperationResolver",
         "sourcePath": "src/features/execution/domain/compileFlowGraph.ts"
       },
       {
         "fromSymbol": "createDefaultNodeRegistry",
-        "toType": "FlowNodeOperation",
-        "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
-      },
-      {
-        "fromSymbol": "createDefaultNodeRegistry",
-        "toType": "Readonly",
+        "toType": "FlowNodeOperationResolver",
         "sourcePath": "src/features/execution/domain/createDefaultNodeRegistry.ts"
       },
       {
@@ -13400,6 +13681,21 @@
         "fromSymbol": "createDurableRun",
         "toType": "FlowDurableRun",
         "sourcePath": "src/features/execution/domain/createDurableRun.ts"
+      },
+      {
+        "fromSymbol": "createFlowNodeOperationResolver",
+        "toType": "FlowCapabilityRegistryPort",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
+      },
+      {
+        "fromSymbol": "createFlowNodeOperationResolver",
+        "toType": "FlowCapabilityResolverPort",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
+      },
+      {
+        "fromSymbol": "createFlowNodeOperationResolver",
+        "toType": "FlowNodeOperationResolver",
+        "sourcePath": "src/features/execution/domain/createFlowNodeOperationResolver.ts"
       },
       {
         "fromSymbol": "createRetryWork",
@@ -13575,6 +13871,21 @@
         "fromSymbol": "FlowWorkerResult",
         "toType": "FlowWorkerOutcome",
         "sourcePath": "src/types/durableExecution.ts"
+      },
+      {
+        "fromSymbol": "FlowCapabilityRegistryPort",
+        "toType": "FlowNode",
+        "sourcePath": "src/types/execution.ts"
+      },
+      {
+        "fromSymbol": "FlowCapabilityResolverPort",
+        "toType": "Capability",
+        "sourcePath": "src/types/execution.ts"
+      },
+      {
+        "fromSymbol": "FlowCapabilityResolverPort",
+        "toType": "FlowNodeOperation",
+        "sourcePath": "src/types/execution.ts"
       },
       {
         "fromSymbol": "FlowCompiledGraph",
@@ -13763,7 +14074,7 @@
       },
       {
         "fromSymbol": "FlowRuntimeDependencies",
-        "toType": "FlowNodeOperation",
+        "toType": "FlowNodeOperationResolver",
         "sourcePath": "src/types/headless.ts"
       },
       {

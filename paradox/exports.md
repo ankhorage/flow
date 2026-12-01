@@ -20,29 +20,29 @@ Calculate an exponential retry time from persisted attempt state without ambient
 
 Kind: `value`
 Module: `src/features/execution/domain/compileFlowGraph.ts`
-Source: `src/features/execution/domain/compileFlowGraph.ts:6:14`
+Source: `src/features/execution/domain/compileFlowGraph.ts:7:14`
 
 Compile a valid acyclic graph into deterministic execution order.
 
 ### Signatures
 
-- `(definition: FlowDefinition, registry: Readonly<Record<string, import("../../../index.js").FlowNodeOperation>>) => FlowCompiledGraph`
+- `(definition: FlowDefinition, resolver: FlowNodeOperationResolver) => FlowCompiledGraph`
   - definition: `FlowDefinition`
-  - registry: `Readonly<Record<string, import("../../../index.js").FlowNodeOperation>>`
+  - resolver: `FlowNodeOperationResolver`
   - returns: `FlowCompiledGraph`
 
 ## createDefaultNodeRegistry
 
 Kind: `value`
 Module: `src/features/execution/domain/createDefaultNodeRegistry.ts`
-Source: `src/features/execution/domain/createDefaultNodeRegistry.ts:6:14`
+Source: `src/features/execution/domain/createDefaultNodeRegistry.ts:8:14`
 
 Create the built-in operations that have no provider or host dependency.
 
 ### Signatures
 
-- `() => Readonly<Record<string, FlowNodeOperation>>`
-  - returns: `Readonly<Record<string, FlowNodeOperation>>`
+- `() => FlowNodeOperationResolver`
+  - returns: `FlowNodeOperationResolver`
 
 ## createDurableRun
 
@@ -73,6 +73,18 @@ Persist a new durable run without executing an operation or provider effect.
   - dependencies: `{ readonly clock: FlowClock; readonly persistence: FlowPersistencePort; }`
   - input: `{ readonly flow: FlowDefinitionRef; readonly id: string; readonly scope?: FlowResourceScope; }`
   - returns: `Promise<FlowDurableRun>`
+
+## createFlowNodeOperationResolver
+
+Kind: `value`
+Module: `src/features/execution/domain/createFlowNodeOperationResolver.ts`
+Source: `src/features/execution/domain/createFlowNodeOperationResolver.ts:11:14`
+
+### Signatures
+
+- `(dependencies: { readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }) => FlowNodeOperationResolver`
+  - dependencies: `{ readonly capabilityRegistry: FlowCapabilityRegistryPort; readonly capabilityResolver: FlowCapabilityResolverPort; }`
+  - returns: `FlowNodeOperationResolver`
 
 ## createFlowRuntime
 
@@ -122,17 +134,17 @@ Create the next immutable work attempt from a completed attempt and controlled c
 
 Kind: `value`
 Module: `src/features/execution/application/executeFlowAsync.ts`
-Source: `src/features/execution/application/executeFlowAsync.ts:21:14`
+Source: `src/features/execution/application/executeFlowAsync.ts:22:14`
 
 Execute a compiled graph in deterministic order within one process.
 
 ### Signatures
 
-- `(graph: FlowCompiledGraph, registry: Readonly<Record<string, import("../../../index.js").FlowNodeOperation>>, request: FlowRunRequest, clock?: FlowClock) => Promise<FlowExecutionResult>`
+- `(graph: FlowCompiledGraph, resolver: FlowNodeOperationResolver, request: FlowRunRequest, clock?: FlowClock) => Promise<FlowExecutionResult>`
   - clock: `FlowClock` (optional)
   - graph: `FlowCompiledGraph`
-  - registry: `Readonly<Record<string, import("../../../index.js").FlowNodeOperation>>`
   - request: `FlowRunRequest`
+  - resolver: `FlowNodeOperationResolver`
   - returns: `Promise<FlowExecutionResult>`
 
 ## FileFlowPersistenceAdapter
@@ -205,11 +217,35 @@ Source: `src/types/headless.ts:149:1`
 | occurredAt | property | `string` | yes |  |
 | runId | property | `string \| undefined` | no |  |
 
+## FlowCapabilityRegistryPort
+
+Kind: `type`
+Module: `src/types/execution.ts`
+Source: `src/types/execution.ts:57:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| getCapability | property | `(node: FlowNode) => unknown` | yes |  |
+
+## FlowCapabilityResolverPort
+
+Kind: `type`
+Module: `src/types/execution.ts`
+Source: `src/types/execution.ts:61:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| getExecutor | property | `(capability: Capability) => FlowNodeOperation \| undefined` | yes |  |
+
 ## FlowClock
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:14:1`
+Source: `src/types/execution.ts:15:1`
 
 ### Members
 
@@ -221,7 +257,7 @@ Source: `src/types/execution.ts:14:1`
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:56:1`
+Source: `src/types/execution.ts:68:1`
 
 ### Members
 
@@ -319,7 +355,7 @@ Source: `src/types/durableExecution.ts:23:1`
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:69:1`
+Source: `src/types/execution.ts:81:1`
 
 ### Members
 
@@ -356,13 +392,13 @@ Source: `src/types/headless.ts:120:1`
 
 Kind: `unknown`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:25:1`
+Source: `src/types/execution.ts:26:1`
 
 ## FlowNodeEffectIdentity
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:21:1`
+Source: `src/types/execution.ts:22:1`
 
 ### Members
 
@@ -374,7 +410,7 @@ Source: `src/types/execution.ts:21:1`
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:35:1`
+Source: `src/types/execution.ts:36:1`
 
 ### Members
 
@@ -384,11 +420,17 @@ Source: `src/types/execution.ts:35:1`
 | executeAsync | property | `(input: { readonly config: FlowNodeConfig \| undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; readonly signal: AbortSignal; }) => Promise<FlowNodeOperationResult>` | yes |  |
 | reconcileAsync | property | `((input: { readonly config: FlowNodeConfig \| undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; }) => Promise<FlowNodeOperationResult \| "unknown">) \| undefined` | no |  |
 
+## FlowNodeOperationResolver
+
+Kind: `unknown`
+Module: `src/types/execution.ts`
+Source: `src/types/execution.ts:66:1`
+
 ## FlowNodeOperationResult
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:17:1`
+Source: `src/types/execution.ts:18:1`
 
 ### Members
 
@@ -400,7 +442,7 @@ Source: `src/types/execution.ts:17:1`
 
 Kind: `unknown`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:55:1`
+Source: `src/types/execution.ts:65:1`
 
 ## FlowObservabilityPort
 
@@ -553,7 +595,7 @@ Source: `src/types/headless.ts:48:1`
 
 Kind: `type`
 Module: `src/types/execution.ts`
-Source: `src/types/execution.ts:61:1`
+Source: `src/types/execution.ts:73:1`
 
 ### Members
 
@@ -602,7 +644,7 @@ Source: `src/types/headless.ts:137:1`
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | clock | property | `FlowClock \| undefined` | no |  |
-| nodeRegistry | property | `Readonly<Record<string, import("./execution.js").FlowNodeOperation>>` | yes |  |
+| nodeRegistry | property | `FlowNodeOperationResolver` | yes |  |
 | observability | property | `FlowObservabilityPort \| undefined` | no |  |
 | persistence | property | `FlowPersistencePort` | yes |  |
 | schemaRegistry | property | `Readonly<Record<string, import("@ankhorage/contracts/data").DataSchema>> \| undefined` | no |  |

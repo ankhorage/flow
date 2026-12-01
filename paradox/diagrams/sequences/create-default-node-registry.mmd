@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createDefaultNodeRegistry as createDefaultNodeRegistry
+  participant participant_createFlowNodeOperationResolver as createFlowNodeOperationResolver
+  participant_createDefaultNodeRegistry->>participant_createFlowNodeOperationResolver: createFlowNodeOperationResolver()
+  participant_createFlowNodeOperationResolver-->>participant_createDefaultNodeRegistry: return

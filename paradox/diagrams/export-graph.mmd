@@ -27,6 +27,7 @@ graph LR
   module_src_features_execution_domain_compileFlowGraph_ts["src/features/execution/domain/compileFlowGraph.ts"]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts["src/features/execution/domain/createDefaultNodeRegistry.ts"]
   module_src_features_execution_domain_createDurableRun_ts["src/features/execution/domain/createDurableRun.ts"]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts["src/features/execution/domain/createFlowNodeOperationResolver.ts"]
   module_src_features_execution_domain_createRetryWork_ts["src/features/execution/domain/createRetryWork.ts"]
   module_src_features_execution_domain_isCronDueAt_ts["src/features/execution/domain/isCronDueAt.ts"]
   module_src_features_execution_domain_planFlowNodeInput_ts["src/features/execution/domain/planFlowNodeInput.ts"]
@@ -75,10 +76,10 @@ graph LR
   export_compileFlowGraph["compileFlowGraph"]
   module_src_features_execution_domain_compileFlowGraph_ts --> export_compileFlowGraph
   export_compileFlowGraph -.-> export_FlowCompiledGraph
-  export_compileFlowGraph -.-> export_FlowNodeOperation
+  export_compileFlowGraph -.-> export_FlowNodeOperationResolver
   export_createDefaultNodeRegistry["createDefaultNodeRegistry"]
   module_src_features_execution_domain_createDefaultNodeRegistry_ts --> export_createDefaultNodeRegistry
-  export_createDefaultNodeRegistry -.-> export_FlowNodeOperation
+  export_createDefaultNodeRegistry -.-> export_FlowNodeOperationResolver
   export_createDurableRun["createDurableRun"]
   module_src_features_execution_domain_createDurableRun_ts --> export_createDurableRun
   export_createDurableRun -.-> export_FlowDefinitionRef
@@ -89,6 +90,11 @@ graph LR
   export_createDurableRunAsync -.-> export_FlowDefinitionRef
   export_createDurableRunAsync -.-> export_FlowDurableRun
   export_createDurableRunAsync -.-> export_FlowPersistencePort
+  export_createFlowNodeOperationResolver["createFlowNodeOperationResolver"]
+  module_src_features_execution_domain_createFlowNodeOperationResolver_ts --> export_createFlowNodeOperationResolver
+  export_createFlowNodeOperationResolver -.-> export_FlowCapabilityRegistryPort
+  export_createFlowNodeOperationResolver -.-> export_FlowCapabilityResolverPort
+  export_createFlowNodeOperationResolver -.-> export_FlowNodeOperationResolver
   export_createFlowRuntime["createFlowRuntime"]
   module_src_features_headless_application_createFlowRuntime_ts --> export_createFlowRuntime
   export_createFlowRuntime -.-> export_FlowRuntime
@@ -110,7 +116,7 @@ graph LR
   export_executeFlowAsync -.-> export_FlowClock
   export_executeFlowAsync -.-> export_FlowCompiledGraph
   export_executeFlowAsync -.-> export_FlowExecutionResult
-  export_executeFlowAsync -.-> export_FlowNodeOperation
+  export_executeFlowAsync -.-> export_FlowNodeOperationResolver
   export_executeFlowAsync -.-> export_FlowRunRequest
   export_FileFlowPersistenceAdapter["FileFlowPersistenceAdapter"]
   module_src_features_execution_adapters_FileFlowPersistenceAdapter_ts --> export_FileFlowPersistenceAdapter
@@ -126,6 +132,11 @@ graph LR
   export_FlowApprovalStorePort -.-> export_FlowSecurityOperationIdentity
   export_FlowAuditRecord["FlowAuditRecord"]
   module_src_types_headless_ts --> export_FlowAuditRecord
+  export_FlowCapabilityRegistryPort["FlowCapabilityRegistryPort"]
+  module_src_types_execution_ts --> export_FlowCapabilityRegistryPort
+  export_FlowCapabilityResolverPort["FlowCapabilityResolverPort"]
+  module_src_types_execution_ts --> export_FlowCapabilityResolverPort
+  export_FlowCapabilityResolverPort -.-> export_FlowNodeOperation
   export_FlowClock["FlowClock"]
   module_src_types_execution_ts --> export_FlowClock
   export_FlowCompiledGraph["FlowCompiledGraph"]
@@ -166,6 +177,8 @@ graph LR
   export_FlowNodeOperation -.-> export_FlowNodeEffect
   export_FlowNodeOperation -.-> export_FlowNodeEffectIdentity
   export_FlowNodeOperation -.-> export_FlowNodeOperationResult
+  export_FlowNodeOperationResolver["FlowNodeOperationResolver"]
+  module_src_types_execution_ts --> export_FlowNodeOperationResolver
   export_FlowNodeOperationResult["FlowNodeOperationResult"]
   module_src_types_execution_ts --> export_FlowNodeOperationResult
   export_FlowNodeRegistry["FlowNodeRegistry"]
@@ -209,7 +222,7 @@ graph LR
   export_FlowRuntimeDependencies["FlowRuntimeDependencies"]
   module_src_types_headless_ts --> export_FlowRuntimeDependencies
   export_FlowRuntimeDependencies -.-> export_FlowClock
-  export_FlowRuntimeDependencies -.-> export_FlowNodeOperation
+  export_FlowRuntimeDependencies -.-> export_FlowNodeOperationResolver
   export_FlowRuntimeDependencies -.-> export_FlowObservabilityPort
   export_FlowRuntimeDependencies -.-> export_FlowPersistencePort
   export_FlowRuntimeDependencies -.-> export_FlowRuntimeStorePort
