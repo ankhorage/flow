@@ -90,15 +90,15 @@
     "version-packages": "ankhorage-changeset version"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.10.2",
+    "@ankhorage/devtools": "^2.12.13",
     "@ankhorage/paradox": "^0.3.6",
     "@ankhorage/secrets-supabase-vault": "^1.0.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.6",
     "typescript": "^6.0.3"
   },
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.4.5",
   "dependencies": {
     "@ankhorage/ankh": "^0.13.5",
     "@ankhorage/capability": "^0.2.3",
