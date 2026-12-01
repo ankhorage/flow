@@ -1,3 +1,4 @@
+import type { Capability } from '@ankhorage/contracts/capability';
 import type { DataSchemaRegistry } from '@ankhorage/contracts/data';
 import type {
   FlowDataRef,
@@ -52,7 +53,18 @@ export interface FlowNodeOperation {
     readonly node: FlowNode;
   }) => Promise<FlowNodeOperationResult | 'unknown'>;
 }
+/** Resolve the canonical descriptor declared for one graph node from trusted host composition. */
+export interface FlowCapabilityRegistryPort {
+  readonly getCapability: (node: FlowNode) => unknown;
+}
+/** Resolve an executable owner boundary for one validated canonical capability descriptor. */
+export interface FlowCapabilityResolverPort {
+  readonly getExecutor: (capability: Capability) => FlowNodeOperation | undefined;
+}
+/** Resolve one graph node without deriving executable behavior from persisted graph configuration. */
 export type FlowNodeRegistry = Readonly<Record<string, FlowNodeOperation>>;
+export type FlowNodeOperationResolver =
+  FlowNodeRegistry | { readonly resolve: (node: FlowNode) => FlowNodeOperation | undefined };
 export interface FlowCompiledGraph {
   readonly definition: FlowDefinition;
   readonly edgesBySourceNodeId: Readonly<Record<string, readonly FlowEdge[]>>;

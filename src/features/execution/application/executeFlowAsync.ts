@@ -11,16 +11,17 @@ import type {
   FlowClock,
   FlowCompiledGraph,
   FlowExecutionResult,
-  FlowNodeRegistry,
+  FlowNodeOperationResolver,
   FlowRunRequest,
 } from '../../../types/execution.js';
 import { assertFlowGraphSchemasSupported } from '../domain/assertFlowGraphSchemasSupported.js';
+import { resolveFlowNodeOperation } from '../domain/createFlowNodeOperationResolver.js';
 import { planFlowNodeInput } from '../domain/planFlowNodeInput.js';
 import { validateFlowDataSchema } from '../domain/validateFlowDataSchema.js';
 /*** Execute a compiled graph in deterministic order within one process. */
 export const executeFlowAsync = async (
   graph: FlowCompiledGraph,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
   request: FlowRunRequest,
   clock: FlowClock = { now: () => new Date() },
 ): Promise<FlowExecutionResult> => {
@@ -29,7 +30,7 @@ export const executeFlowAsync = async (
     throw new Error('FLOW_TRIGGER_NOT_EXECUTABLE');
   assertFlowGraphSchemasSupported(graph.definition.nodes, request.schemaRegistry);
   const startedAt = clock.now().toISOString();
-  const state = await executeNodesAsync(graph, registry, request, clock);
+  const state = await executeNodesAsync(graph, resolver, request, clock);
   return {
     run: createRun(
       graph,
@@ -47,7 +48,7 @@ export const executeFlowAsync = async (
 /*** Iterate compiled nodes in deterministic order until completion or cancellation. */
 const executeNodesAsync = async (
   graph: FlowCompiledGraph,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
   request: FlowRunRequest,
   clock: FlowClock,
 ): Promise<ExecutionState> => {
@@ -56,7 +57,7 @@ const executeNodesAsync = async (
     if (request.signal?.aborted) return { ...state, status: 'cancelled' };
     const node = graph.definition.nodes.find((candidate) => candidate.id === nodeId);
     if (!node) throw new Error(`FLOW_GRAPH_UNKNOWN_NODE:${nodeId}`);
-    const result = await executeAvailableNodeAsync(graph, node, state, registry, request, clock);
+    const result = await executeAvailableNodeAsync(graph, node, state, resolver, request, clock);
     if (!result) continue;
     state.steps.push(result.step);
     if (result.step.status === 'cancelled') return { ...state, status: 'cancelled' };
@@ -76,7 +77,7 @@ const executeAvailableNodeAsync = async (
   graph: FlowCompiledGraph,
   node: FlowNode,
   state: ExecutionState,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
   request: FlowRunRequest,
   clock: FlowClock,
 ): Promise<
@@ -88,7 +89,7 @@ const executeAvailableNodeAsync = async (
   return executeNodeAsync(
     node,
     plan.input,
-    registry,
+    resolver,
     request.effectIdentity ?? { idempotencyKey: `${request.runId}:step:${node.id}` },
     request.signal,
     clock,
@@ -100,7 +101,7 @@ const executeAvailableNodeAsync = async (
 const executeNodeAsync = async (
   node: FlowNode,
   input: Readonly<Record<FlowPortId, FlowDataRef>>,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
   effect: { readonly idempotencyKey: string },
   signal: AbortSignal | undefined,
   clock: FlowClock,
@@ -113,7 +114,7 @@ const executeNodeAsync = async (
   try {
     assertPortSchemas(node, input, 'input', schemas);
     const operationId = `${node.capability.providerId}:${node.capability.capabilityId}`;
-    const operation = Object.entries(registry).find(([id]) => id === operationId)?.[1];
+    const operation = resolveFlowNodeOperation(node, resolver);
     if (!operation) throw new Error(`FLOW_OPERATION_UNREGISTERED:${operationId}`);
     const output =
       (

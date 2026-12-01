@@ -7,6 +7,7 @@ export { calculateRetryDueAt } from './features/execution/domain/calculateRetryD
 export { compileFlowGraph } from './features/execution/domain/compileFlowGraph.js';
 export { createDefaultNodeRegistry } from './features/execution/domain/createDefaultNodeRegistry.js';
 export { createDurableRun } from './features/execution/domain/createDurableRun.js';
+export { createFlowNodeOperationResolver } from './features/execution/domain/createFlowNodeOperationResolver.js';
 export { createRetryWork } from './features/execution/domain/createRetryWork.js';
 export { isCronDueAt } from './features/execution/domain/isCronDueAt.js';
 export type { FlowPersistencePort } from './features/execution/ports/FlowPersistencePort.js';
@@ -29,12 +30,15 @@ export type {
   FlowWorkerResult,
 } from './types/durableExecution.js';
 export type {
+  FlowCapabilityRegistryPort,
+  FlowCapabilityResolverPort,
   FlowClock,
   FlowCompiledGraph,
   FlowExecutionResult,
   FlowNodeEffect,
   FlowNodeEffectIdentity,
   FlowNodeOperation,
+  FlowNodeOperationResolver,
   FlowNodeOperationResult,
   FlowNodeRegistry,
   FlowRunRequest,

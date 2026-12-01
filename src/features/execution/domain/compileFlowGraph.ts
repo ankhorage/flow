@@ -1,15 +1,16 @@
 import type { FlowDefinition, FlowEdge, FlowNode } from '@ankhorage/contracts/flow';
 
-import type { FlowCompiledGraph, FlowNodeRegistry } from '../../../types/execution.js';
+import type { FlowCompiledGraph, FlowNodeOperationResolver } from '../../../types/execution.js';
+import { resolveFlowNodeOperation } from './createFlowNodeOperationResolver.js';
 
 /*** Compile a valid acyclic graph into deterministic execution order. */
 export const compileFlowGraph = (
   definition: FlowDefinition,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
 ): FlowCompiledGraph => {
   const nodesById = indexNodes(definition.nodes);
   const edgesBySourceNodeId = indexEdges(definition.edges, nodesById);
-  for (const node of definition.nodes) assertNodeIsExecutable(node, registry);
+  for (const node of definition.nodes) assertNodeIsExecutable(node, resolver);
   return {
     definition,
     edgesBySourceNodeId,
@@ -63,11 +64,11 @@ const assertPort = (
 };
 
 /*** Reject unknown operations and code capabilities before execution can begin. */
-const assertNodeIsExecutable = (node: FlowNode, registry: FlowNodeRegistry): void => {
+const assertNodeIsExecutable = (node: FlowNode, resolver: FlowNodeOperationResolver): void => {
   const { capabilityId, providerId } = node.capability;
   const operationId = `${providerId}:${capabilityId}`;
   if (capabilityId === 'code') throw new Error('FLOW_CODE_EXECUTION_DISABLED');
-  if (!Object.hasOwn(registry, operationId))
+  if (resolveFlowNodeOperation(node, resolver) === undefined)
     throw new Error(`FLOW_OPERATION_UNREGISTERED:${operationId}`);
   if (
     new Set(node.ports.map(({ direction, id }) => `${direction}:${id}`)).size !== node.ports.length

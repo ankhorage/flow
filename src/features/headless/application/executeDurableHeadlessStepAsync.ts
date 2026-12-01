@@ -6,10 +6,15 @@ import type {
   FlowDurableRun,
   FlowDurableWork,
 } from '../../../types/durableExecution.js';
-import type { FlowClock, FlowCompiledGraph, FlowNodeRegistry } from '../../../types/execution.js';
+import type {
+  FlowClock,
+  FlowCompiledGraph,
+  FlowNodeOperationResolver,
+} from '../../../types/execution.js';
 import { executeFlowAsync } from '../../execution/application/executeFlowAsync.js';
 import { assertFlowGraphSchemasSupported } from '../../execution/domain/assertFlowGraphSchemasSupported.js';
 import { compileFlowGraph } from '../../execution/domain/compileFlowGraph.js';
+import { resolveFlowNodeOperation } from '../../execution/domain/createFlowNodeOperationResolver.js';
 import { planFlowNodeInput } from '../../execution/domain/planFlowNodeInput.js';
 import { createDurableHeadlessWork } from './createDurableHeadlessWork.js';
 
@@ -18,7 +23,7 @@ export const executeDurableHeadlessStepAsync = async (
   input: {
     readonly definition: FlowDefinition;
     readonly durableRun: FlowDurableRun;
-    readonly registry: FlowNodeRegistry;
+    readonly resolver: FlowNodeOperationResolver;
     readonly schemaRegistry?: DataSchemaRegistry;
     readonly work: FlowDurableWork;
     readonly reconcile?: boolean;
@@ -29,14 +34,14 @@ export const executeDurableHeadlessStepAsync = async (
   const nodeId = input.work.stepId;
   if (nodeId === undefined) throw new Error('FLOW_DURABLE_STEP_ID_MISSING');
   if (nodeId === '__flow_complete__') return completedFlow(input.durableRun);
-  const graph = compileFlowGraph(input.definition, input.registry);
+  const graph = compileFlowGraph(input.definition, input.resolver);
   const node = input.definition.nodes.find((candidate) => candidate.id === nodeId);
   if (node === undefined) throw new Error('FLOW_DURABLE_STEP_NODE_MISSING');
   const step = await executeStepAsync(
     input.definition,
     node,
     input.work,
-    input.registry,
+    input.resolver,
     input.schemaRegistry,
     clock,
     input.reconcile === true,
@@ -54,7 +59,7 @@ export const executeDurableHeadlessStepAsync = async (
     input.work,
     steps,
     clock.now(),
-    input.registry,
+    input.resolver,
   );
   return {
     checkpoint,
@@ -68,13 +73,13 @@ const executeStepAsync = async (
   definition: FlowDefinition,
   node: FlowNode,
   work: FlowDurableWork,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
   schemaRegistry: DataSchemaRegistry | undefined,
   clock: FlowClock,
   reconcile: boolean,
 ): Promise<FlowStepSnapshot | 'unknown'> => {
   const operationId = `${node.capability.providerId}:${node.capability.capabilityId}`;
-  const operation = Object.entries(registry).find(([id]) => id === operationId)?.[1];
+  const operation = resolveFlowNodeOperation(node, resolver);
   if (operation === undefined) throw new Error(`FLOW_OPERATION_UNREGISTERED:${operationId}`);
   const effect = { idempotencyKey: work.idempotencyKey ?? `${work.runId}:step:${node.id}` };
   const reconciled = reconcile
@@ -88,13 +93,15 @@ const executeStepAsync = async (
   if (reconcile && reconciled === undefined) return 'unknown';
   if (reconciled === 'unknown') return 'unknown';
   const result = await executeFlowAsync(
-    compileFlowGraph({ ...definition, edges: [], nodes: [node] }, registry),
-    {
-      ...registry,
-      ...(reconciled === undefined
-        ? {}
-        : { [operationId]: { ...operation, executeAsync: () => Promise.resolve(reconciled) } }),
-    },
+    compileFlowGraph({ ...definition, edges: [], nodes: [node] }, resolver),
+    reconciled === undefined
+      ? resolver
+      : {
+          resolve: (candidate) =>
+            candidate.id === node.id
+              ? { ...operation, executeAsync: () => Promise.resolve(reconciled) }
+              : resolveFlowNodeOperation(candidate, resolver),
+        },
     {
       effectIdentity: effect,
       input: work.input,
@@ -116,7 +123,7 @@ const planReadyWork = (
   completedWork: FlowDurableWork,
   steps: readonly FlowStepSnapshot[],
   now: Date,
-  registry: FlowNodeRegistry,
+  resolver: FlowNodeOperationResolver,
 ): readonly FlowDurableWork[] =>
   graph.topologicalNodeIds
     .filter((nodeId) => !steps.some((step) => step.nodeId === nodeId))
@@ -133,7 +140,7 @@ const planReadyWork = (
               flow: run.flow,
               ...(Object.keys(planned.input).length === 0 ? {} : { input: planned.input }),
               node,
-              registry,
+              resolver,
               runId: run.id,
               triggerId: completedWork.triggerId ?? '',
             }),
