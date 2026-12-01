@@ -1,5 +1,11 @@
 # @ankhorage/flow
 
+## 0.12.0
+
+### Minor Changes
+
+- f92e809: Allow a triggered headless run to declare a durable earliest-start instant that survives runtime restarts.
+
 ## 0.11.0
 
 ### Minor Changes

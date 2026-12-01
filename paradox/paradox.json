@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.11.0",
+      "value": "v0.12.0",
       "color": "cb3837"
     },
     {
@@ -581,8 +581,10 @@
         "src/features/headless/application/createDurableHeadlessWork.ts",
         "src/features/headless/application/createHeadlessRunControl.ts",
         "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
+        "src/features/headless/application/getApprovalAvailabilityAsync.ts",
         "src/features/headless/application/observeFlowRuntimeAsync.ts",
         "src/features/headless/application/reconcileDurableHeadlessStepAsync.ts",
+        "src/features/headless/application/scheduledRunAt.ts",
         "src/features/headless/application/synchronizeHeadlessRunAsync.ts",
         "src/types/durableExecution.ts",
         "src/types/headless.ts"
@@ -620,6 +622,16 @@
       ]
     },
     {
+      "path": "src/features/headless/application/getApprovalAvailabilityAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/headless.ts"
+      ],
+      "exports": [
+        "getApprovalAvailabilityAsync"
+      ]
+    },
+    {
       "path": "src/features/headless/application/observeFlowRuntimeAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -639,6 +651,15 @@
       ],
       "exports": [
         "reconcileDurableHeadlessStepAsync"
+      ]
+    },
+    {
+      "path": "src/features/headless/application/scheduledRunAt.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "isCanonicalInstant",
+        "scheduledRunAt"
       ]
     },
     {
@@ -1306,7 +1327,7 @@
       "modulePath": "src/features/headless/application/createFlowRuntime.ts",
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 25,
+        "line": 26,
         "column": 14
       },
       "exportPaths": [
@@ -3176,7 +3197,7 @@
         {
           "name": "triggerAsync",
           "kind": "method",
-          "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>",
+          "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly runAt?: string; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>",
           "required": true,
           "description": null
         }
@@ -7075,30 +7096,8 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 25,
+        "line": 26,
         "column": 14
-      }
-    },
-    {
-      "name": "getApprovalAvailabilityAsync",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 71,
-        "column": 7
-      }
-    },
-    {
-      "name": "approvalStatus",
-      "description": null,
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 93,
-        "column": 7
       }
     },
     {
@@ -7108,7 +7107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 103,
+        "line": 72,
         "column": 7
       }
     },
@@ -7119,7 +7118,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 113,
+        "line": 82,
         "column": 7
       }
     },
@@ -7130,7 +7129,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 150,
+        "line": 127,
         "column": 7
       }
     },
@@ -7141,7 +7140,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 167,
+        "line": 144,
         "column": 7
       }
     },
@@ -7152,7 +7151,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 193,
+        "line": 170,
         "column": 7
       }
     },
@@ -7163,7 +7162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 233,
+        "line": 210,
         "column": 7
       }
     },
@@ -7174,7 +7173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 242,
+        "line": 219,
         "column": 7
       }
     },
@@ -7185,7 +7184,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/headless/application/createFlowRuntime.ts",
-        "line": 285,
+        "line": 262,
         "column": 7
       }
     },
@@ -7278,6 +7277,28 @@
       }
     },
     {
+      "name": "getApprovalAvailabilityAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts",
+        "line": 8,
+        "column": 14
+      }
+    },
+    {
+      "name": "approvalStatus",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts",
+        "line": 30,
+        "column": 7
+      }
+    },
+    {
       "name": "observeFlowRuntimeAsync",
       "description": null,
       "see": [],
@@ -7296,6 +7317,28 @@
       "sourceLocation": {
         "filePath": "src/features/headless/application/reconcileDurableHeadlessStepAsync.ts",
         "line": 6,
+        "column": 14
+      }
+    },
+    {
+      "name": "scheduledRunAt",
+      "description": "Read the durable earliest-start instant persisted with a scheduled run, if any.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/headless/application/scheduledRunAt.ts",
+        "line": 4,
+        "column": 14
+      }
+    },
+    {
+      "name": "isCanonicalInstant",
+      "description": "Accept only canonical UTC ISO instants so lexical and chronological ordering agree.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/headless/application/scheduledRunAt.ts",
+        "line": 13,
         "column": 14
       }
     },
@@ -9182,12 +9225,22 @@
       },
       {
         "fromPath": "src/features/headless/application/createFlowRuntime.ts",
+        "toPath": "src/features/headless/application/getApprovalAvailabilityAsync.ts",
+        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/headless/application/createFlowRuntime.ts",
         "toPath": "src/features/headless/application/observeFlowRuntimeAsync.ts",
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
         "fromPath": "src/features/headless/application/createFlowRuntime.ts",
         "toPath": "src/features/headless/application/reconcileDurableHeadlessStepAsync.ts",
+        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
+      },
+      {
+        "fromPath": "src/features/headless/application/createFlowRuntime.ts",
+        "toPath": "src/features/headless/application/scheduledRunAt.ts",
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
@@ -9244,6 +9297,11 @@
         "fromPath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts",
         "toPath": "src/features/headless/application/createDurableHeadlessWork.ts",
         "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
+      },
+      {
+        "fromPath": "src/features/headless/application/getApprovalAvailabilityAsync.ts",
+        "toPath": "src/types/headless.ts",
+        "sourcePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts"
       },
       {
         "fromPath": "src/features/headless/application/observeFlowRuntimeAsync.ts",
@@ -12848,30 +12906,6 @@
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
-        "fromSymbol": "getApprovalAvailabilityAsync",
-        "toSymbol": "getRunAsync",
-        "callExpression": "store.getRunAsync",
-        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
-      },
-      {
-        "fromSymbol": "getApprovalAvailabilityAsync",
-        "toSymbol": "getApprovalAsync",
-        "callExpression": "store.getApprovalAsync",
-        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
-      },
-      {
-        "fromSymbol": "getApprovalAvailabilityAsync",
-        "toSymbol": "approvalStatus",
-        "callExpression": "approvalStatus",
-        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
-      },
-      {
-        "fromSymbol": "getApprovalAvailabilityAsync",
-        "toSymbol": "now",
-        "callExpression": "clock.now",
-        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
-      },
-      {
         "fromSymbol": "createDraftAsync",
         "toSymbol": "compileFlowGraph",
         "callExpression": "compileFlowGraph",
@@ -12905,6 +12939,12 @@
         "fromSymbol": "triggerAsync",
         "toSymbol": "now",
         "callExpression": "clock.now",
+        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
+      },
+      {
+        "fromSymbol": "triggerAsync",
+        "toSymbol": "isCanonicalInstant",
+        "callExpression": "isCanonicalInstant",
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
@@ -12992,9 +13032,21 @@
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
+        "fromSymbol": "initialWork",
+        "toSymbol": "scheduledRunAt",
+        "callExpression": "scheduledRunAt",
+        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
+      },
+      {
         "fromSymbol": "src/features/headless/application/createFlowRuntime.ts",
         "toSymbol": "createDurableHeadlessWork",
         "callExpression": "createDurableHeadlessWork",
+        "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
+      },
+      {
+        "fromSymbol": "src/features/headless/application/createFlowRuntime.ts",
+        "toSymbol": "scheduledRunAt",
+        "callExpression": "scheduledRunAt",
         "sourcePath": "src/features/headless/application/createFlowRuntime.ts"
       },
       {
@@ -13232,6 +13284,30 @@
         "sourcePath": "src/features/headless/application/executeDurableHeadlessStepAsync.ts"
       },
       {
+        "fromSymbol": "getApprovalAvailabilityAsync",
+        "toSymbol": "getRunAsync",
+        "callExpression": "store.getRunAsync",
+        "sourcePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "getApprovalAvailabilityAsync",
+        "toSymbol": "getApprovalAsync",
+        "callExpression": "store.getApprovalAsync",
+        "sourcePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "getApprovalAvailabilityAsync",
+        "toSymbol": "approvalStatus",
+        "callExpression": "approvalStatus",
+        "sourcePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "getApprovalAvailabilityAsync",
+        "toSymbol": "now",
+        "callExpression": "clock.now",
+        "sourcePath": "src/features/headless/application/getApprovalAvailabilityAsync.ts"
+      },
+      {
         "fromSymbol": "observeFlowRuntimeAsync",
         "toSymbol": "recordAsync",
         "callExpression": "dependencies.observability?.recordAsync",
@@ -13248,6 +13324,12 @@
         "toSymbol": "executeDurableHeadlessStepAsync",
         "callExpression": "executeDurableHeadlessStepAsync",
         "sourcePath": "src/features/headless/application/reconcileDurableHeadlessStepAsync.ts"
+      },
+      {
+        "fromSymbol": "scheduledRunAt",
+        "toSymbol": "isCanonicalInstant",
+        "callExpression": "isCanonicalInstant",
+        "sourcePath": "src/features/headless/application/scheduledRunAt.ts"
       },
       {
         "fromSymbol": "synchronizeHeadlessRunAsync",

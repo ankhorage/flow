@@ -268,7 +268,7 @@
     "modulePath": "src/features/headless/application/createFlowRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/headless/application/createFlowRuntime.ts",
-      "line": 25,
+      "line": 26,
       "column": 14
     },
     "exportPaths": [
@@ -2138,7 +2138,7 @@
       {
         "name": "triggerAsync",
         "kind": "method",
-        "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>",
+        "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly runAt?: string; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>",
         "required": true,
         "description": null
       }

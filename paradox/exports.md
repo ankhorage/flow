@@ -90,7 +90,7 @@ Source: `src/features/execution/domain/createFlowNodeOperationResolver.ts:11:14`
 
 Kind: `value`
 Module: `src/features/headless/application/createFlowRuntime.ts`
-Source: `src/features/headless/application/createFlowRuntime.ts:25:14`
+Source: `src/features/headless/application/createFlowRuntime.ts:26:14`
 
 Compose the canonical versioned workflow API and client-independent worker boundary.
 
@@ -631,7 +631,7 @@ Source: `src/types/headless.ts:166:1`
 | resolveApprovalAsync | method | `(input: { readonly actorId: string; readonly approvalId: string; readonly approved: boolean; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest \| undefined>` | yes |  |
 | retryRunAsync | method | `(scope: FlowResourceScope, runId: string) => Promise<FlowRunSnapshot \| undefined>` | yes |  |
 | runWorkerTickAsync | method | `() => Promise<readonly string[]>` | yes |  |
-| triggerAsync | method | `(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: "inline"; readonly value: DataContractValue; }>>; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>` | yes |  |
+| triggerAsync | method | `(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: "inline"; readonly value: DataContractValue; }>>; readonly runAt?: string; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>` | yes |  |
 
 ## FlowRuntimeDependencies
 
