@@ -215,6 +215,8 @@ export interface FlowRuntime {
     readonly input?: Readonly<
       Record<string, { readonly kind: 'inline'; readonly value: DataContractValue }>
     >;
+    /** Earliest UTC instant at which the durable worker may start the run; omitted means immediately. */
+    readonly runAt?: string;
     readonly scope: FlowResourceScope;
     readonly triggerId: string;
   }): Promise<FlowRunSnapshot>;
