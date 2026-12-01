@@ -1,12 +1,35 @@
+import type { Capability } from '@ankhorage/contracts/capability';
 import type { FlowDataRef, FlowNodeConfigValue } from '@ankhorage/contracts/flow';
 
-import type { FlowNodeOperation, FlowNodeRegistry } from '../../../types/execution.js';
+import type { FlowNodeOperation, FlowNodeOperationResolver } from '../../../types/execution.js';
+import { createFlowNodeOperationResolver } from './createFlowNodeOperationResolver.js';
 
 /*** Create the built-in operations that have no provider or host dependency. */
-export const createDefaultNodeRegistry = (): FlowNodeRegistry => ({
-  'flow:condition': { effect: { kind: 'internal' }, executeAsync: () => Promise.resolve({}) },
-  'flow:noop': { effect: { kind: 'internal' }, executeAsync: () => Promise.resolve({}) },
-  'flow:transform': { effect: { kind: 'internal' }, executeAsync: transformAsync },
+export const createDefaultNodeRegistry = (): FlowNodeOperationResolver => {
+  const entries: Readonly<Record<string, FlowNodeOperation>> = {
+    condition: { effect: { kind: 'internal' }, executeAsync: () => Promise.resolve({}) },
+    noop: { effect: { kind: 'internal' }, executeAsync: () => Promise.resolve({}) },
+    transform: { effect: { kind: 'internal' }, executeAsync: transformAsync },
+  };
+  return createFlowNodeOperationResolver({
+    capabilityRegistry: {
+      getCapability: (node) =>
+        node.capability.providerId !== 'flow' || entries[node.capability.capabilityId] === undefined
+          ? undefined
+          : capability(node.capability.capabilityId),
+    },
+    capabilityResolver: {
+      getExecutor: (descriptor) => entries[descriptor.id.slice('flow.'.length)],
+    },
+  });
+};
+
+/** Describe a Flow-owned internal operation with the canonical published capability contract. */
+const capability = (id: string): Capability => ({
+  access: ['invoke'],
+  binding: { bindableAs: ['target'], kind: 'action' },
+  id: `flow.${id}`,
+  owner: '@ankhorage/flow',
 });
 
 /*** Copy configured inline or artifact values to matching output ports without evaluating code. */

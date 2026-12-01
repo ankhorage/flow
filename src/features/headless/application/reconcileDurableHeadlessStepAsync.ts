@@ -20,7 +20,7 @@ export const reconcileDurableHeadlessStepAsync = async (
       definition: revision.definition,
       durableRun: input.run,
       reconcile: true,
-      registry: dependencies.nodeRegistry,
+      resolver: dependencies.nodeRegistry,
       schemaRegistry: dependencies.schemaRegistry,
       work: input.work,
     },

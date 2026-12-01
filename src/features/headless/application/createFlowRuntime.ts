@@ -222,7 +222,7 @@ const initialWork = (
         flow: run.flow,
         ...(run.input === undefined ? {} : { input: run.input }),
         node,
-        registry: dependencies.nodeRegistry,
+        resolver: dependencies.nodeRegistry,
         runId: run.id,
         triggerId: run.trigger.triggerId,
       });
@@ -313,7 +313,7 @@ const executeDurableHeadlessStepAsync = async (
     {
       definition: revision.definition,
       durableRun: input.run,
-      registry: dependencies.nodeRegistry,
+      resolver: dependencies.nodeRegistry,
       schemaRegistry: dependencies.schemaRegistry,
       work: input.work,
     },

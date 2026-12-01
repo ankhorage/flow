@@ -1,7 +1,8 @@
 import type { FlowDataRef, FlowNode } from '@ankhorage/contracts/flow';
 
 import type { FlowDefinitionRef, FlowDurableWork } from '../../../types/durableExecution.js';
-import type { FlowNodeRegistry } from '../../../types/execution.js';
+import type { FlowNodeOperationResolver } from '../../../types/execution.js';
+import { resolveFlowNodeOperation } from '../../execution/domain/createFlowNodeOperationResolver.js';
 
 /** Create one trusted, attempt-specific delivery whose provider effect identity remains stable. */
 export const createDurableHeadlessWork = (input: {
@@ -10,11 +11,11 @@ export const createDurableHeadlessWork = (input: {
   readonly flow: FlowDefinitionRef;
   readonly input?: Readonly<Record<string, FlowDataRef>>;
   readonly node: FlowNode;
-  readonly registry: FlowNodeRegistry;
+  readonly resolver: FlowNodeOperationResolver;
   readonly runId: string;
   readonly triggerId: string;
 }): FlowDurableWork => {
-  const operation = nodeOperation(input.node, input.registry);
+  const operation = nodeOperation(input.node, input.resolver);
   const idempotencyKey = `${input.runId}:step:${input.node.id}`;
   const securityOperation =
     operation.effect.kind === 'protected'
@@ -47,9 +48,9 @@ export const createDurableHeadlessWork = (input: {
 };
 
 /** Resolve a provider operation only from the trusted composition registry, never graph configuration. */
-const nodeOperation = (node: FlowNode, registry: FlowNodeRegistry) => {
+const nodeOperation = (node: FlowNode, resolver: FlowNodeOperationResolver) => {
   const operationId = `${node.capability.providerId}:${node.capability.capabilityId}`;
-  const operation = Object.entries(registry).find(([id]) => id === operationId)?.[1];
+  const operation = resolveFlowNodeOperation(node, resolver);
   if (operation === undefined) throw new Error(`FLOW_OPERATION_UNREGISTERED:${operationId}`);
   return operation;
 };

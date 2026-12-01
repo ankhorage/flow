@@ -9,7 +9,7 @@ import type {
 } from '@ankhorage/contracts/flow';
 
 import type { FlowPersistencePort } from '../features/execution/ports/FlowPersistencePort.js';
-import type { FlowClock, FlowNodeRegistry } from './execution.js';
+import type { FlowClock, FlowNodeOperationResolver } from './execution.js';
 import type { FlowSecurityActor } from './security.js';
 import type { FlowSecurityPort } from './security.js';
 
@@ -136,7 +136,7 @@ export interface FlowHttpAccessPort {
 /** Dependencies selected at composition time for the client-independent runtime. */
 export interface FlowRuntimeDependencies {
   readonly clock?: FlowClock;
-  readonly nodeRegistry: FlowNodeRegistry;
+  readonly nodeRegistry: FlowNodeOperationResolver;
   readonly observability?: FlowObservabilityPort;
   readonly persistence: FlowPersistencePort;
   /** Canonical registry used to resolve every declared revision schema before durable delivery. */
