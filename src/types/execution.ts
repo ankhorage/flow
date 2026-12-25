@@ -51,7 +51,7 @@ export interface FlowNodeOperation {
     readonly effect: FlowNodeEffectIdentity;
     readonly input: Readonly<Record<FlowPortId, FlowDataRef>>;
     readonly node: FlowNode;
-  }) => Promise<FlowNodeOperationResult | 'unknown'>;
+  }) => Promise<'unknown' | FlowNodeOperationResult>;
 }
 /** Resolve the canonical descriptor declared for one graph node from trusted host composition. */
 export interface FlowCapabilityRegistryPort {
@@ -71,12 +71,12 @@ export interface FlowCompiledGraph {
   readonly topologicalNodeIds: readonly string[];
 }
 export interface FlowRunRequest {
+  readonly runId: string;
+  readonly triggerId: string;
   readonly effectIdentity?: FlowNodeEffectIdentity;
   readonly input?: Readonly<Record<FlowPortId, FlowDataRef>>;
-  readonly runId: string;
   readonly schemaRegistry?: DataSchemaRegistry;
   readonly signal?: AbortSignal;
-  readonly triggerId: string;
 }
 export interface FlowExecutionResult {
   readonly run: FlowRunSnapshot;

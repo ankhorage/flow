@@ -10,14 +10,14 @@ export interface FlowDefinitionRef {
 }
 
 export interface FlowDurableRun {
-  readonly checkpoint?: FlowRunCheckpoint;
   readonly createdAt: string;
   readonly flow: FlowDefinitionRef;
   readonly id: string;
   readonly revision: number;
-  readonly scope?: FlowResourceScope;
   readonly status: 'cancelled' | 'failed' | 'queued' | 'running' | 'succeeded' | 'waiting_approval';
   readonly updatedAt: string;
+  readonly checkpoint?: FlowRunCheckpoint;
+  readonly scope?: FlowResourceScope;
 }
 
 export interface FlowDurableWork {
@@ -27,6 +27,8 @@ export interface FlowDurableWork {
   readonly effectKind: 'internal' | 'protected';
   readonly flow: FlowDefinitionRef;
   readonly id: string;
+  readonly runId: string;
+  readonly status: 'cancelled' | 'claimed' | 'completed' | 'ready';
   readonly idempotencyKey?: string;
   /** Materialized typed inputs for exactly one compiled graph node. */
   readonly input?: Readonly<Record<string, FlowDataRef>>;
@@ -35,12 +37,10 @@ export interface FlowDurableWork {
     readonly fencingToken: number;
     readonly workerId: string;
   };
-  readonly runId: string;
   readonly securityOperation?: FlowSecurityOperation;
   readonly stepId?: string;
   /** The immutable trigger selected when this run was accepted. */
   readonly triggerId?: string;
-  readonly status: 'cancelled' | 'claimed' | 'completed' | 'ready';
 }
 
 export interface FlowRetryPolicy {
@@ -58,12 +58,12 @@ export interface FlowDurableEffectResult {
 
 /** Application-owned effect boundary; adapters apply the supplied stable key at their provider boundary. */
 export interface FlowDurableEffectPort {
-  readonly compensateAsync?: (input: {
+  readonly executeAsync: (input: {
+    readonly idempotencyKey: string;
     readonly run: FlowDurableRun;
     readonly work: FlowDurableWork;
   }) => Promise<FlowDurableEffectResult | void>;
-  readonly executeAsync: (input: {
-    readonly idempotencyKey: string;
+  readonly compensateAsync?: (input: {
     readonly run: FlowDurableRun;
     readonly work: FlowDurableWork;
   }) => Promise<FlowDurableEffectResult | void>;
@@ -71,12 +71,11 @@ export interface FlowDurableEffectPort {
     readonly idempotencyKey: string;
     readonly run: FlowDurableRun;
     readonly work: FlowDurableWork;
-  }) => Promise<FlowDurableEffectResult | 'unknown'>;
+  }) => Promise<'unknown' | FlowDurableEffectResult>;
 }
 
 /** Observable outcome for every delivery claimed by one bounded worker tick. */
 export interface FlowWorkerOutcome {
-  readonly error?: string;
   readonly status:
     | 'already_completed'
     | 'cancelled'
@@ -86,6 +85,7 @@ export interface FlowWorkerOutcome {
     | 'succeeded'
     | 'waiting_approval';
   readonly workId: string;
+  readonly error?: string;
 }
 
 /** Summary of one worker tick; delivery remains at-least-once until fenced completion. */
@@ -98,8 +98,8 @@ export interface FlowWorkerResult {
 /** Persisted state for each completed or in-flight Flow step. */
 export interface FlowRunCheckpoint {
   readonly completedStepIds: readonly string[];
-  readonly data?: DataContractValue;
   readonly failedStepIds: readonly string[];
+  readonly data?: DataContractValue;
   /** Redaction-safe node snapshots needed to plan downstream branch work after a restart. */
   readonly steps?: readonly FlowStepSnapshot[];
 }
@@ -109,9 +109,9 @@ export interface FlowOutboxRecord {
   readonly createdAt: string;
   readonly id: string;
   readonly idempotencyKey: string;
-  readonly payload?: DataContractValue;
-  readonly result?: FlowDurableEffectResult;
   readonly runId: string;
   readonly status: 'delivered' | 'pending';
   readonly workId: string;
+  readonly payload?: DataContractValue;
+  readonly result?: FlowDurableEffectResult;
 }

@@ -7,6 +7,7 @@ import type {
 } from '@ankhorage/contracts/flow';
 
 import type { FlowCompiledGraph } from '../../../types/execution.js';
+
 import { structurallyEqual } from './structurallyEqual.js';
 
 type FlowNodePlan =

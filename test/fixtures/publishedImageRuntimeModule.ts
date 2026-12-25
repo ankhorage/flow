@@ -1,3 +1,5 @@
+// Mounted on its own into the published image, so it cannot share a helper with fileRuntimeModule.
+// fallow-ignore-file code-duplication
 import {
   FileFlowPersistenceAdapter,
   FileFlowRuntimeStore,

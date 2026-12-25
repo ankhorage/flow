@@ -2,19 +2,19 @@ import type { SecretMetadata, SecretPayload, SecretRef } from '@ankhorage/contra
 
 /** Trusted execution identity supplied by the host authentication boundary. */
 export interface FlowSecurityActor {
-  readonly id: string;
-  readonly tenantId: string;
-  readonly projectId: string;
   readonly environment: string;
+  readonly id: string;
+  readonly projectId: string;
+  readonly tenantId: string;
 }
 
 /** An exact capability grant; omitted dimensions never imply access. */
 export interface FlowSecurityGrant {
   readonly actorId: string;
   readonly capability: string;
-  readonly tenantId: string;
-  readonly projectId: string;
   readonly environment: string;
+  readonly projectId: string;
+  readonly tenantId: string;
 }
 
 /** A protected external operation presented to the security boundary. */
@@ -72,8 +72,8 @@ export interface FlowOperationStorePort {
 export interface FlowOutboundTransportPort {
   fetchAsync(input: {
     readonly allowedHosts: readonly string[];
-    readonly init?: RequestInit;
     readonly url: string;
+    readonly init?: RequestInit;
   }): Promise<Response>;
 }
 
@@ -120,8 +120,8 @@ export interface FlowSecretCreateInput {
   readonly actor: FlowSecurityActor;
   readonly kind: string;
   readonly payload: SecretPayload;
-  readonly provider?: string;
   readonly ref: SecretRef;
+  readonly provider?: string;
 }
 
 /** Protected server-side credential revocation input. Its scope is always derived from the actor. */

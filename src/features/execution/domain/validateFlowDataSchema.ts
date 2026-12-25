@@ -1,5 +1,7 @@
 import type { DataContractValue, DataSchema, DataSchemaRegistry } from '@ankhorage/contracts/data';
 
+import { structurallyEqual } from './structurallyEqual.js';
+
 const maximumSchemaDepth = 64;
 
 /*** Validate serializable data against the supported portable schema vocabulary. */
@@ -189,22 +191,6 @@ const advanceTraversalState = (
     referenceIds: referenceId ? new Set([...state.referenceIds, referenceId]) : state.referenceIds,
     schemas: new Set([...state.schemas, schema]),
   };
-};
-
-/*** Compare JSON-compatible values independently of object key order. */
-const structurallyEqual = (left: DataContractValue, right: DataContractValue): boolean =>
-  JSON.stringify(normalizeValue(left)) === JSON.stringify(normalizeValue(right));
-
-/*** Canonicalize object member ordering for structural comparison. */
-const normalizeValue = (value: DataContractValue): DataContractValue => {
-  if (isDataArray(value)) return value.map(normalizeValue);
-  if (isDataRecord(value))
-    return Object.fromEntries(
-      Object.entries(value)
-        .sort(([left], [right]) => left.localeCompare(right))
-        .map(([key, item]) => [key, normalizeValue(item)]),
-    );
-  return value;
 };
 
 /*** Narrow a JSON-compatible object to a non-array member record. */

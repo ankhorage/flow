@@ -47,10 +47,10 @@ export const startFlowApiServerAsync = (
 /*** Run one client-independent durable Flow worker loop without opening an HTTP listener. */
 export const startFlowWorkerAsync = (
   input: {
-    readonly onError?: (error: unknown) => void;
     readonly persistencePath?: string;
     readonly runtime?: FlowRuntime;
     readonly workerIntervalMs?: number;
+    readonly onError?: (error: unknown) => void;
   } = {},
 ) => {
   assertWorkerInput(input);

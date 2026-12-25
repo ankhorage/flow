@@ -1,6 +1,9 @@
 import type { FlowSecurityTarget } from '../../../types/security.js';
 import { FlowSecurityError } from '../FlowSecurityError.js';
 
+import { isUnsafeIpv4 } from './isUnsafeIpv4.js';
+import { isUnsafeIpv6 } from './isUnsafeIpv6.js';
+
 /*** Validates target syntax before the host transport verifies every resolved network peer. */
 export const validateFlowSecurityTarget = (
   target: FlowSecurityTarget | undefined,
@@ -32,39 +35,6 @@ export const validateFlowSecurityTarget = (
 /*** Rejects normalized loopback, local, private, and special-use IP literals before transport access. */
 const isUnsafeLiteralHost = (host: string): boolean =>
   host === 'localhost' || host.endsWith('.localhost') || isUnsafeIpv4(host) || isUnsafeIpv6(host);
-
-/*** Identifies IPv4 ranges that must never be an outbound target. */
-const isUnsafeIpv4 = (host: string): boolean => {
-  const parts = host.split('.').map(Number);
-  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255))
-    return false;
-  const [first, second] = parts as [number, number, number, number];
-  return (
-    first === 0 ||
-    first === 10 ||
-    first === 127 ||
-    first >= 224 ||
-    (first === 169 && second === 254) ||
-    (first === 172 && second >= 16 && second <= 31) ||
-    (first === 192 && second === 168)
-  );
-};
-
-/*** Identifies IPv6 loopback, unspecified, unique-local, link-local, and mapped literal forms. */
-const isUnsafeIpv6 = (host: string): boolean => {
-  const normalized = host.toLowerCase();
-  return (
-    normalized === '::' ||
-    normalized === '::1' ||
-    normalized.startsWith('fc') ||
-    normalized.startsWith('fd') ||
-    normalized.startsWith('fe8') ||
-    normalized.startsWith('fe9') ||
-    normalized.startsWith('fea') ||
-    normalized.startsWith('feb') ||
-    normalized.startsWith('::ffff:')
-  );
-};
 
 /*** Checks unique non-empty authority strings. */
 const uniqueStrings = (values: readonly string[]): boolean =>

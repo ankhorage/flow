@@ -19,19 +19,19 @@ export interface FlowPersistencePort {
     readonly now: Date;
     readonly workerId: string;
   }) => Promise<boolean>;
-  /** Atomically finalize one fenced work lease with its run checkpoint and newly materialized work. */
-  readonly finalizeWorkAsync: (input: {
-    readonly expectedRevision: number;
-    readonly nextWork: readonly FlowDurableWork[];
-    readonly now: Date;
-    readonly run: FlowDurableRun;
-    readonly workId: string;
-    readonly leaseFencingToken: number;
-    readonly workerId: string;
-  }) => Promise<boolean>;
   readonly createOutboxAsync: (record: FlowOutboxRecord) => Promise<void>;
   readonly createRunAsync: (run: FlowDurableRun) => Promise<void>;
   readonly enqueueWorkAsync: (work: FlowDurableWork) => Promise<void>;
+  /** Atomically finalize one fenced work lease with its run checkpoint and newly materialized work. */
+  readonly finalizeWorkAsync: (input: {
+    readonly expectedRevision: number;
+    readonly leaseFencingToken: number;
+    readonly nextWork: readonly FlowDurableWork[];
+    readonly now: Date;
+    readonly run: FlowDurableRun;
+    readonly workerId: string;
+    readonly workId: string;
+  }) => Promise<boolean>;
   readonly markOutboxDeliveredAsync: (
     id: string,
     result?: FlowDurableEffectResult,
@@ -54,7 +54,7 @@ export interface FlowPersistencePort {
   readonly verifyClaimAsync: (input: {
     readonly leaseFencingToken: number;
     readonly now: Date;
-    readonly workId: string;
     readonly workerId: string;
+    readonly workId: string;
   }) => Promise<boolean>;
 }

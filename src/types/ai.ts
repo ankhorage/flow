@@ -30,8 +30,8 @@ export interface FlowAiTelemetry {
 
 /** Provider stream data. Output is intentionally unknown until the consumer schema accepts it. */
 export type FlowAiModelEvent =
-  | { readonly type: 'text'; readonly text: string }
-  | { readonly type: 'telemetry'; readonly telemetry: FlowAiTelemetry }
+  | { readonly telemetry: FlowAiTelemetry; readonly type: 'telemetry' }
+  | { readonly text: string; readonly type: 'text' }
   | { readonly type: 'output'; readonly value: unknown };
 
 /** The provider boundary; adapters may load SDKs, but Flow core never does. */
@@ -66,9 +66,9 @@ export interface FlowAiSecurityContext {
 
 /** Observable, redaction-safe progress emitted during a node run. */
 export type FlowAiProgress =
-  | { readonly type: 'text'; readonly text: string }
-  | { readonly type: 'telemetry'; readonly telemetry: FlowAiTelemetry }
-  | { readonly type: 'retry'; readonly attempt: number };
+  | { readonly attempt: number; readonly type: 'retry' }
+  | { readonly telemetry: FlowAiTelemetry; readonly type: 'telemetry' }
+  | { readonly text: string; readonly type: 'text' };
 
 /** Complete result of a typed AI node invocation. */
 export interface FlowAiResult<T> {
@@ -83,12 +83,12 @@ export interface FlowAiExecutionInput<TContext, TOutput> {
   readonly budget: FlowAiBudget;
   readonly input: FlowAiInput<TContext>;
   readonly model: FlowAiModelPort;
-  readonly onProgressAsync?: (progress: FlowAiProgress) => Promise<void> | void;
   readonly output: FlowAiSchema<TOutput>;
-  readonly retry?: FlowAiRetryPolicy;
   readonly security: FlowAiSecurityContext;
-  readonly signal?: AbortSignal;
   readonly timeoutMs: number;
+  readonly retry?: FlowAiRetryPolicy;
+  readonly signal?: AbortSignal;
+  readonly onProgressAsync?: (progress: FlowAiProgress) => Promise<void> | void;
 }
 
 /** A host tool that an agent may invoke only by its exact configured name. */
@@ -103,12 +103,12 @@ export interface FlowAiAgentToolPort {
 
 /** One deterministic agent action returned by a model-selected planner. */
 export type FlowAiAgentStep =
-  | { readonly type: 'final'; readonly output: unknown }
   | {
-      readonly type: 'tool';
       readonly arguments: Readonly<Record<string, unknown>>;
       readonly name: string;
-    };
+      readonly type: 'tool';
+    }
+  | { readonly output: unknown; readonly type: 'final' };
 
 /** Planner boundary for bounded agent execution. */
 export interface FlowAiAgentPlannerPort {
@@ -127,6 +127,6 @@ export interface FlowAiAgentExecutionInput<T> {
   readonly planner: FlowAiAgentPlannerPort;
   readonly security: FlowAiSecurityContext;
   readonly securityPort: FlowSecurityPort;
-  readonly signal?: AbortSignal;
   readonly tools: readonly FlowAiAgentToolPort[];
+  readonly signal?: AbortSignal;
 }

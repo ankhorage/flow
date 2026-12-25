@@ -67,9 +67,9 @@ const executeNodesAsync = async (
 };
 
 interface ExecutionState {
+  readonly steps: FlowStepSnapshot[];
   readonly error?: FlowError;
   readonly status?: FlowRunSnapshot['status'];
-  readonly steps: FlowStepSnapshot[];
 }
 
 /*** Execute one node only when all of its required inputs were propagated. */
@@ -81,8 +81,8 @@ const executeAvailableNodeAsync = async (
   request: FlowRunRequest,
   clock: FlowClock,
 ): Promise<
-  | { readonly output: Readonly<Record<FlowPortId, FlowDataRef>>; readonly step: FlowStepSnapshot }
   | undefined
+  | { readonly output: Readonly<Record<FlowPortId, FlowDataRef>>; readonly step: FlowStepSnapshot }
 > => {
   const plan = planFlowNodeInput(graph, node.id, state.steps, request.input);
   if (plan.status !== 'ready') return undefined;
