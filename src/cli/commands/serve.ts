@@ -1,5 +1,6 @@
 import { startFlowServerAsync } from '../../server.js';
 import { validateFlowApiHostname } from '../../utils/validateFlowApiHostname.js';
+import { createStandaloneAccess } from '../createStandaloneAccess.js';
 import { registerProcessShutdown } from '../registerProcessShutdown.js';
 
 /*** Start the authenticated standalone Flow server through the existing Ankh provider discovery. */
@@ -9,18 +10,8 @@ export const serve = (argv: readonly string[]): Promise<void> => {
   const hostname = readHostname();
   const port = readPort(argv);
   const persistencePath = readOption(argv, '--state') ?? '.flow/runtime.json';
-  const attempts = new Map<string, number>();
   const server = startFlowServerAsync({
-    access: {
-      acquireAsync: ({ actor }) => {
-        const minute = Math.floor(Date.now() / 60_000);
-        const key = `${actor.id}:${minute}`;
-        const count = (attempts.get(key) ?? 0) + 1;
-        attempts.set(key, count);
-        return Promise.resolve(count <= 60);
-      },
-      authorizeAsync: () => Promise.resolve(true),
-    },
+    access: createStandaloneAccess(),
     hostname,
     authenticator: {
       authenticateAsync: (request) =>

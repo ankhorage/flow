@@ -1,5 +1,6 @@
 import { startFlowApiServerAsync } from '../../server.js';
 import { validateFlowApiHostname } from '../../utils/validateFlowApiHostname.js';
+import { createStandaloneAccess } from '../createStandaloneAccess.js';
 import { loadFlowRuntimeAsync } from '../loadFlowRuntimeAsync.js';
 import { registerProcessShutdown } from '../registerProcessShutdown.js';
 
@@ -8,7 +9,7 @@ export const api = async (argv: readonly string[]): Promise<void> => {
   const token = requireApiToken();
   const hostname = readHostname();
   const server = startFlowApiServerAsync({
-    access: createAccess(),
+    access: createStandaloneAccess(),
     authenticator: createAuthenticator(token),
     hostname,
     port: readPort(argv),
@@ -23,21 +24,6 @@ const requireApiToken = (): string => {
   const token = process.env.FLOW_API_TOKEN;
   if (!token) throw new Error('FLOW_API_TOKEN_REQUIRED');
   return token;
-};
-
-/** Provide the standalone server's bounded request gate. */
-const createAccess = () => {
-  const attempts = new Map<string, number>();
-  return {
-    acquireAsync: ({ actor }: { readonly actor: { readonly id: string } }) => {
-      const minute = Math.floor(Date.now() / 60_000);
-      const key = `${actor.id}:${minute}`;
-      const count = (attempts.get(key) ?? 0) + 1;
-      attempts.set(key, count);
-      return Promise.resolve(count <= 60);
-    },
-    authorizeAsync: () => Promise.resolve(true),
-  };
 };
 
 /** Authenticate the standalone bearer token while retaining server-owned request identity. */

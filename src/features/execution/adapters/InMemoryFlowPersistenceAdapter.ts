@@ -30,9 +30,9 @@ export const InMemoryFlowPersistenceAdapter = (): FlowPersistencePort => {
 };
 
 interface State {
+  nextToken: number;
   readonly outbox: Map<string, FlowOutboxRecord>;
   readonly runs: Map<string, FlowDurableRun>;
-  nextToken: number;
   readonly work: Map<string, FlowDurableWork>;
 }
 

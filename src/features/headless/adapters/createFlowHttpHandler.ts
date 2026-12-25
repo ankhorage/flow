@@ -7,6 +7,7 @@ import type {
   FlowRuntime,
 } from '../../../types/headless.js';
 import type { FlowSecurityActor } from '../../../types/security.js';
+
 import { createFlowOpenApi } from './createFlowOpenApi.js';
 
 /*** Create the authenticated HTTP adapter for the canonical headless Flow command boundary. */
@@ -264,7 +265,7 @@ const capabilityFor = (method: string, pathname: string): string | undefined =>
 const body = async <Value>(request: Request): Promise<Value> => request.json() as Promise<Value>;
 
 /*** Decode a non-negative integer path/query value. */
-const number = (value: string | null | undefined): number => {
+const number = (value: null | string | undefined): number => {
   const parsed = Number(value);
   if (!Number.isSafeInteger(parsed) || parsed < 0) throw new Error('FLOW_INVALID_NUMBER');
   return parsed;

@@ -1,3 +1,5 @@
 dist/
 node_modules/
 tsconfig.tsbuildinfo
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache

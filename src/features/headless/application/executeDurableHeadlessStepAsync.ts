@@ -16,6 +16,7 @@ import { assertFlowGraphSchemasSupported } from '../../execution/domain/assertFl
 import { compileFlowGraph } from '../../execution/domain/compileFlowGraph.js';
 import { resolveFlowNodeOperation } from '../../execution/domain/createFlowNodeOperationResolver.js';
 import { planFlowNodeInput } from '../../execution/domain/planFlowNodeInput.js';
+
 import { createDurableHeadlessWork } from './createDurableHeadlessWork.js';
 
 /*** Execute one materialized graph node and persist the exact downstream branch plan with its checkpoint. */
@@ -24,12 +25,12 @@ export const executeDurableHeadlessStepAsync = async (
     readonly definition: FlowDefinition;
     readonly durableRun: FlowDurableRun;
     readonly resolver: FlowNodeOperationResolver;
-    readonly schemaRegistry?: DataSchemaRegistry;
     readonly work: FlowDurableWork;
     readonly reconcile?: boolean;
+    readonly schemaRegistry?: DataSchemaRegistry;
   },
   clock: FlowClock,
-): Promise<FlowDurableEffectResult | 'unknown'> => {
+): Promise<'unknown' | FlowDurableEffectResult> => {
   assertFlowGraphSchemasSupported(input.definition.nodes, input.schemaRegistry);
   const nodeId = input.work.stepId;
   if (nodeId === undefined) throw new Error('FLOW_DURABLE_STEP_ID_MISSING');
@@ -77,7 +78,7 @@ const executeStepAsync = async (
   schemaRegistry: DataSchemaRegistry | undefined,
   clock: FlowClock,
   reconcile: boolean,
-): Promise<FlowStepSnapshot | 'unknown'> => {
+): Promise<'unknown' | FlowStepSnapshot> => {
   const operationId = `${node.capability.providerId}:${node.capability.capabilityId}`;
   const operation = resolveFlowNodeOperation(node, resolver);
   if (operation === undefined) throw new Error(`FLOW_OPERATION_UNREGISTERED:${operationId}`);

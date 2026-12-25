@@ -4,25 +4,25 @@ import type { FlowSecurityActor } from './security.js';
 
 /** Public configuration and results for the optional MCP integration. */
 export interface McpToolPermission {
-  readonly name: string;
   readonly grantedScopes: readonly string[];
+  readonly name: string;
 }
 
 export type McpProviderDefinition =
   | {
-      readonly id: string;
-      readonly transport: 'remote';
-      readonly endpoint: string;
       readonly allowedHosts: readonly string[];
       readonly allowedTools: readonly McpToolPermission[];
+      readonly endpoint: string;
       readonly grantedScopes: readonly string[];
+      readonly id: string;
+      readonly transport: 'remote';
       readonly timeoutMs?: number;
     }
   | {
-      readonly id: string;
-      readonly transport: 'stdio';
       readonly allowedTools: readonly McpToolPermission[];
       readonly grantedScopes: readonly string[];
+      readonly id: string;
+      readonly transport: 'stdio';
       readonly timeoutMs?: number;
     };
 
@@ -33,21 +33,20 @@ export interface McpTrustedStdioProvider {
 }
 
 export interface McpToolMetadata {
-  readonly providerId: string;
-  readonly name: string;
-  readonly title?: string;
-  readonly description?: string;
   readonly inputSchema: Readonly<Record<string, unknown>>;
+  readonly name: string;
+  readonly providerId: string;
+  readonly readOnly: boolean;
   readonly schemaFingerprint: string;
   readonly scopes: readonly string[];
-  readonly readOnly: boolean;
+  readonly description?: string;
+  readonly title?: string;
 }
 
 export interface McpToolInvocation {
-  readonly providerId: string;
-  readonly toolName: string;
-  readonly schemaFingerprint: string;
   readonly arguments: Readonly<Record<string, unknown>>;
+  readonly providerId: string;
+  readonly schemaFingerprint: string;
   readonly scopes: readonly string[];
   readonly security: {
     readonly actor: FlowSecurityActor;
@@ -55,13 +54,14 @@ export interface McpToolInvocation {
     readonly operationId: string;
     readonly secretRefs?: readonly SecretRef[];
   };
+  readonly toolName: string;
   readonly signal?: AbortSignal;
 }
 
 export interface McpToolResult {
   readonly content: readonly unknown[];
-  readonly structuredContent?: Readonly<Record<string, unknown>>;
   readonly isError: boolean;
+  readonly structuredContent?: Readonly<Record<string, unknown>>;
 }
 
 export interface McpToolRegistry {

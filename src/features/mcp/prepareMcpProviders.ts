@@ -1,4 +1,7 @@
 import type { McpProviderDefinition } from '../../types/mcp.js';
+import { isUnsafeIpv4 } from '../security/domain/isUnsafeIpv4.js';
+import { isUnsafeIpv6 } from '../security/domain/isUnsafeIpv6.js';
+
 import { McpToolError } from './McpToolError.js';
 
 const MAX_TIMEOUT_MS = 30_000;
@@ -85,8 +88,8 @@ const validateRemote = (
     );
   if (
     url.protocol !== 'https:' ||
-    privateIpv4(host) ||
-    privateIpv6(host) ||
+    isUnsafeIpv4(host) ||
+    isUnsafeIpv6(host) ||
     !uniqueStrings(provider.allowedHosts) ||
     !provider.allowedHosts.includes(host)
   )
@@ -94,39 +97,6 @@ const validateRemote = (
       'unsafe_endpoint',
       'Remote MCP endpoints require HTTPS, a public host allowlist, and no private address.',
     );
-};
-
-/*** Detects loopback, link-local, unique-local, and unspecified IPv6 literals. */
-const privateIpv6 = (host: string): boolean => {
-  const normalized = host.replace(/^\[|\]$/g, '').toLowerCase();
-  return (
-    normalized === '::' ||
-    normalized === '::1' ||
-    normalized.startsWith('fc') ||
-    normalized.startsWith('fd') ||
-    normalized.startsWith('fe8') ||
-    normalized.startsWith('fe9') ||
-    normalized.startsWith('fea') ||
-    normalized.startsWith('feb') ||
-    normalized.startsWith('::ffff:')
-  );
-};
-
-/*** Detects private, reserved, and local IPv4 literals. */
-const privateIpv4 = (host: string): boolean => {
-  const parts = host.split('.').map(Number);
-  if (parts.length !== 4 || parts.some((part) => !Number.isInteger(part) || part < 0 || part > 255))
-    return false;
-  const [first, second] = parts as [number, number, number, number];
-  return (
-    first === 0 ||
-    first === 10 ||
-    first === 127 ||
-    first >= 224 ||
-    (first === 169 && second === 254) ||
-    (first === 172 && second >= 16 && second <= 31) ||
-    (first === 192 && second === 168)
-  );
 };
 
 /*** Checks unique non-empty strings. */

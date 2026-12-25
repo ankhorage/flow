@@ -11,6 +11,7 @@ import type {
   McpTrustedStdioProvider,
 } from '../../types/mcp.js';
 import type { FlowOutboundTransportPort, FlowSecurityPort } from '../../types/security.js';
+
 import { boundedMcpAsync } from './boundedMcpAsync.js';
 import { createMcpRemoteTransportAsync } from './createMcpRemoteTransport.js';
 import { loadMcpSdkAsync } from './loadMcpSdkAsync.js';
@@ -177,11 +178,11 @@ const callToolAsync = async (
 };
 
 interface ListedTool {
-  readonly name: string;
-  readonly title?: string;
-  readonly description?: string;
   readonly inputSchema: Readonly<Record<string, unknown>>;
+  readonly name: string;
   readonly annotations?: { readonly readOnlyHint?: boolean };
+  readonly description?: string;
+  readonly title?: string;
 }
 interface Connection {
   readonly client: McpClient;

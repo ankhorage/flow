@@ -2,6 +2,7 @@ import type { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/cl
 
 import type { McpProviderDefinition } from '../../types/mcp.js';
 import type { FlowOutboundTransportPort } from '../../types/security.js';
+
 import { loadMcpSdkAsync } from './loadMcpSdkAsync.js';
 import { McpToolError } from './McpToolError.js';
 
@@ -27,8 +28,8 @@ export const createMcpRemoteTransportAsync = async (
     reconnectionOptions: {
       initialReconnectionDelay: 100,
       maxReconnectionDelay: 1_000,
-      reconnectionDelayGrowFactor: 1,
       maxRetries: 0,
+      reconnectionDelayGrowFactor: 1,
     },
   });
 };

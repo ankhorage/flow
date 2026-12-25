@@ -4,17 +4,27 @@
   "description": "Standalone workflow engine foundation for Ankhorage.",
   "keywords": [
     "ankhorage",
+    "automation",
     "flow",
-    "workflow",
-    "automation"
+    "workflow"
   ],
+  "license": "MIT",
+  "homepage": "https://github.com/ankhorage/flow#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ankhorage/flow.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ankhorage/flow/issues"
+  },
   "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "sideEffects": false,
-  "bin": {
-    "flow": "./dist/cli/standalone.js"
-  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -53,6 +63,9 @@
       "default": "./dist/social.js"
     }
   },
+  "bin": {
+    "flow": "./dist/cli/standalone.js"
+  },
   "files": [
     "dist",
     "src",
@@ -61,49 +74,6 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
-  "publishConfig": {
-    "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/ankhorage/flow.git"
-  },
-  "bugs": {
-    "url": "https://github.com/ankhorage/flow/issues"
-  },
-  "homepage": "https://github.com/ankhorage/flow#readme",
-  "license": "MIT",
-  "scripts": {
-    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
-    "docs": "paradox",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "serve": "bun src/cli/standalone.ts",
-    "test": "bun test src test",
-    "test:container-acceptance": "bun .github/scripts/container-acceptance.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.test.json",
-    "version-packages": "ankhorage-changeset version"
-  },
-  "devDependencies": {
-    "@ankhorage/devtools": "^2.12.13",
-    "@ankhorage/paradox": "^0.3.6",
-    "@ankhorage/secrets-supabase-vault": "^1.0.0",
-    "@modelcontextprotocol/sdk": "^1.32.2",
-    "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.6",
-    "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.5",
-  "dependencies": {
-    "@ankhorage/ankh": "^0.13.5",
-    "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^26.7.0"
-  },
   "ankh": {
     "category": "flow",
     "provider": "./dist/cli/index.js",
@@ -155,6 +125,28 @@
       }
     ]
   },
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
+    "docs": "paradox",
+    "serve": "bun src/cli/standalone.ts",
+    "test": "bun test src test",
+    "test:container-acceptance": "bun .github/scripts/container-acceptance.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.test.json"
+  },
+  "dependencies": {
+    "@ankhorage/ankh": "^0.13.5",
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/contracts": "^26.7.0"
+  },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
   },
@@ -162,5 +154,14 @@
     "@modelcontextprotocol/sdk": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "@ankhorage/devtools": "^3.4.42",
+    "@ankhorage/paradox": "^0.3.6",
+    "@ankhorage/secrets-supabase-vault": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.6",
+    "typescript": "^6.0.3"
   }
 }

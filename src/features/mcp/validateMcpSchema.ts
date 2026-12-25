@@ -245,7 +245,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 /*** Confirms a value is portable JSON data. */
 const isJson = (value: unknown): boolean =>
   value === null ||
-  ['string', 'boolean'].includes(typeof value) ||
+  ['boolean', 'string'].includes(typeof value) ||
   (typeof value === 'number' && Number.isFinite(value)) ||
   (Array.isArray(value) && value.every(isJson)) ||
   (isRecord(value) && Object.values(value).every(isJson));

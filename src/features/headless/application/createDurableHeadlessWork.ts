@@ -9,11 +9,11 @@ export const createDurableHeadlessWork = (input: {
   readonly attempt: number;
   readonly dueAt: string;
   readonly flow: FlowDefinitionRef;
-  readonly input?: Readonly<Record<string, FlowDataRef>>;
   readonly node: FlowNode;
   readonly resolver: FlowNodeOperationResolver;
   readonly runId: string;
   readonly triggerId: string;
+  readonly input?: Readonly<Record<string, FlowDataRef>>;
 }): FlowDurableWork => {
   const operation = nodeOperation(input.node, input.resolver);
   const idempotencyKey = `${input.runId}:step:${input.node.id}`;
