@@ -123,7 +123,33 @@
         "label": "Start Flow worker",
         "description": "Start a Flow durable worker against an explicitly composed shared runtime."
       }
-    ]
+    ],
+    "ciImpact": {
+      "complete": {
+        "e2e": true
+      },
+      "suites": [
+        {
+          "kind": "e2e",
+          "script": "test:container-acceptance",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "test/container/**",
+            "test/fixtures/**",
+            ".github/scripts/container-acceptance.ts",
+            ".github/workflows/acceptance.yml",
+            ".dockerignore",
+            "Dockerfile",
+            "bun.lock",
+            "package.json",
+            "tsconfig.json",
+            "tsconfig.node-esm.json",
+            "tsconfig.test.json"
+          ]
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
@@ -156,7 +182,7 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.42",
+    "@ankhorage/devtools": "^3.4.46",
     "@ankhorage/paradox": "^0.3.6",
     "@ankhorage/secrets-supabase-vault": "^1.0.0",
     "@modelcontextprotocol/sdk": "^1.32.2",
