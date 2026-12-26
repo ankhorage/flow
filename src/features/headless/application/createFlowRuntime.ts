@@ -249,14 +249,17 @@ const runWorkerTickAsync = async (
       ...(dependencies.security === undefined ? {} : { security: dependencies.security }),
     },
   );
-  await Promise.all(
-    result.outcomes.map((outcome) =>
-      synchronizeHeadlessRunAsync(outcome.workId, dependencies, clock),
-    ),
+  const synchronized = await Promise.all(
+    result.outcomes.map(async ({ status, workId }) => ({
+      runId: await synchronizeHeadlessRunAsync(workId, dependencies, clock),
+      status,
+    })),
   );
-  return result.outcomes
-    .filter((outcome) => outcome.status === 'succeeded' || outcome.status === 'already_completed')
-    .map((outcome) => outcome.workId.split(':step:')[0] ?? outcome.workId);
+  return synchronized.flatMap(({ runId, status }) =>
+    runId !== undefined && (status === 'succeeded' || status === 'already_completed')
+      ? [runId]
+      : [],
+  );
 };
 
 /** Execute one claimed graph step only after an atomically guarded headless pending-to-running claim. */
