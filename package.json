@@ -169,7 +169,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.test.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.5",
+    "@ankhorage/ankh": "^0.13.53",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^26.7.0"
   },
@@ -182,7 +182,7 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.66",
+    "@ankhorage/devtools": "^3.4.68",
     "@ankhorage/paradox": "^0.3.6",
     "@ankhorage/secrets-supabase-vault": "^1.0.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
