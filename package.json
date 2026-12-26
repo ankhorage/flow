@@ -182,7 +182,7 @@
     }
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^3.4.69",
+    "@ankhorage/devtools": "^3.4.71",
     "@ankhorage/paradox": "^0.3.6",
     "@ankhorage/secrets-supabase-vault": "^1.0.0",
     "@modelcontextprotocol/sdk": "^1.32.3",
