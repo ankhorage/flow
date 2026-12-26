@@ -1,5 +1,11 @@
 # @ankhorage/flow
 
+## 0.12.3
+
+### Patch Changes
+
+- 5fbeaee: Update dependencies: `@ankhorage/contracts`.
+
 ## 0.12.2
 
 ### Patch Changes
