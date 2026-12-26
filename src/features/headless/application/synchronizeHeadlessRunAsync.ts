@@ -5,14 +5,26 @@ import type { FlowRuntimeDependencies } from '../../../types/headless.js';
 
 import { observeFlowRuntimeAsync } from './observeFlowRuntimeAsync.js';
 
-/** Reconcile the public headless projection from canonical durable checkpoints after every worker outcome. */
+/**
+ * Reconcile the public headless projection from canonical durable checkpoints after every worker outcome.
+ * Returns the run identity persisted with the delivery, since work identifiers are opaque.
+ */
 export const synchronizeHeadlessRunAsync = async (
   workId: string,
   dependencies: FlowRuntimeDependencies,
   clock: { readonly now: () => Date },
+): Promise<string | undefined> => {
+  const runId = (await dependencies.persistence.readWorkAsync(workId))?.runId;
+  if (runId !== undefined) await projectDurableRunAsync(runId, dependencies, clock);
+  return runId;
+};
+
+/** Project one durable run onto its public snapshot when status or steps have changed. */
+const projectDurableRunAsync = async (
+  runId: string,
+  dependencies: FlowRuntimeDependencies,
+  clock: { readonly now: () => Date },
 ): Promise<void> => {
-  const [runId] = workId.split(':step:');
-  if (runId === undefined) return;
   const durable = await dependencies.persistence.readRunAsync(runId);
   if (durable?.scope === undefined) return;
   const current = await dependencies.store.getRunAsync(durable.scope, durable.id);
