@@ -60,7 +60,7 @@
     "modulePath": "src/features/execution/domain/compileFlowGraph.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/domain/compileFlowGraph.ts",
-      "line": 7,
+      "line": 8,
       "column": 14
     },
     "exportPaths": [
@@ -105,7 +105,7 @@
     "modulePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/domain/createDefaultNodeRegistry.ts",
-      "line": 8,
+      "line": 9,
       "column": 14
     },
     "exportPaths": [
@@ -268,7 +268,7 @@
     "modulePath": "src/features/headless/application/createFlowRuntime.ts",
     "sourceLocation": {
       "filePath": "src/features/headless/application/createFlowRuntime.ts",
-      "line": 26,
+      "line": 27,
       "column": 14
     },
     "exportPaths": [
@@ -350,7 +350,7 @@
     "modulePath": "src/features/execution/domain/createRetryWork.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/domain/createRetryWork.ts",
-      "line": 5,
+      "line": 6,
       "column": 14
     },
     "exportPaths": [
@@ -461,7 +461,7 @@
     "modulePath": "src/features/execution/adapters/FileFlowPersistenceAdapter.ts",
     "sourceLocation": {
       "filePath": "src/features/execution/adapters/FileFlowPersistenceAdapter.ts",
-      "line": 21,
+      "line": 22,
       "column": 14
     },
     "exportPaths": [
@@ -499,7 +499,7 @@
     "modulePath": "src/features/headless/adapters/FileFlowRuntimeStore.ts",
     "sourceLocation": {
       "filePath": "src/features/headless/adapters/FileFlowRuntimeStore.ts",
-      "line": 45,
+      "line": 46,
       "column": 14
     },
     "exportPaths": [
@@ -537,7 +537,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -635,7 +635,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 149,
+      "line": 150,
       "column": 1
     },
     "exportPaths": [
@@ -889,7 +889,7 @@
       {
         "name": "reconcileAsync",
         "kind": "property",
-        "type": "((input: { readonly idempotencyKey: string; readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<FlowDurableEffectResult | \"unknown\">) | undefined",
+        "type": "((input: { readonly idempotencyKey: string; readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<\"unknown\" | FlowDurableEffectResult>) | undefined",
         "required": false,
         "description": null
       }
@@ -1183,7 +1183,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 125,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -1222,7 +1222,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 120,
+      "line": 121,
       "column": 1
     },
     "exportPaths": [
@@ -1336,7 +1336,7 @@
       {
         "name": "reconcileAsync",
         "kind": "property",
-        "type": "((input: { readonly config: FlowNodeConfig | undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; }) => Promise<FlowNodeOperationResult | \"unknown\">) | undefined",
+        "type": "((input: { readonly config: FlowNodeConfig | undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; }) => Promise<\"unknown\" | FlowNodeOperationResult>) | undefined",
         "required": false,
         "description": null
       }
@@ -1428,7 +1428,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 157,
+      "line": 158,
       "column": 1
     },
     "exportPaths": [
@@ -1525,7 +1525,7 @@
       {
         "name": "fetchAsync",
         "kind": "method",
-        "type": "(input: { readonly allowedHosts: readonly string[]; readonly init?: RequestInit; readonly url: string; }) => Promise<Response>",
+        "type": "(input: { readonly allowedHosts: readonly string[]; readonly url: string; readonly init?: RequestInit; }) => Promise<Response>",
         "required": true,
         "description": null
       }
@@ -1683,7 +1683,7 @@
       {
         "name": "finalizeWorkAsync",
         "kind": "property",
-        "type": "(input: { readonly expectedRevision: number; readonly nextWork: readonly FlowDurableWork[]; readonly now: Date; readonly run: FlowDurableRun; readonly workId: string; readonly leaseFencingToken: number; readonly workerId: string; }) => Promise<boolean>",
+        "type": "(input: { readonly expectedRevision: number; readonly leaseFencingToken: number; readonly nextWork: readonly FlowDurableWork[]; readonly now: Date; readonly run: FlowDurableRun; readonly workerId: string; readonly workId: string; }) => Promise<boolean>",
         "required": true,
         "description": null
       },
@@ -1739,7 +1739,7 @@
       {
         "name": "verifyClaimAsync",
         "kind": "property",
-        "type": "(input: { readonly leaseFencingToken: number; readonly now: Date; readonly workId: string; readonly workerId: string; }) => Promise<boolean>",
+        "type": "(input: { readonly leaseFencingToken: number; readonly now: Date; readonly workerId: string; readonly workId: string; }) => Promise<boolean>",
         "required": true,
         "description": null
       }
@@ -1906,7 +1906,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
@@ -2031,7 +2031,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 166,
+      "line": 167,
       "column": 1
     },
     "exportPaths": [
@@ -2138,7 +2138,7 @@
       {
         "name": "triggerAsync",
         "kind": "method",
-        "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly runAt?: string; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>",
+        "type": "(input: { readonly flowId: string; readonly idempotencyKey: string; readonly scope: FlowResourceScope; readonly triggerId: string; readonly input?: Readonly<Record<string, { readonly kind: \"inline\"; readonly value: DataContractValue; }>>; readonly runAt?: string; }) => Promise<FlowRunSnapshot>",
         "required": true,
         "description": null
       }
@@ -2156,7 +2156,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 137,
+      "line": 138,
       "column": 1
     },
     "exportPaths": [
@@ -2235,7 +2235,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 63,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -2313,7 +2313,7 @@
       {
         "name": "resolveApprovalAsync",
         "kind": "method",
-        "type": "(input: { readonly approvalId: string; readonly actorId: string; readonly approved: boolean; readonly now: string; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest | undefined>",
+        "type": "(input: { readonly actorId: string; readonly approvalId: string; readonly approved: boolean; readonly now: string; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest | undefined>",
         "required": true,
         "description": null
       },
@@ -2334,7 +2334,7 @@
       {
         "name": "transitionRunAsync",
         "kind": "method",
-        "type": "(input: { readonly expectedStatus: FlowExecutionStatus; readonly run: FlowRunSnapshot; readonly event: FlowRunEvent; readonly scope: FlowResourceScope; }) => Promise<boolean>",
+        "type": "(input: { readonly event: FlowRunEvent; readonly expectedStatus: FlowExecutionStatus; readonly run: FlowRunSnapshot; readonly scope: FlowResourceScope; }) => Promise<boolean>",
         "required": true,
         "description": null
       }
@@ -3108,7 +3108,7 @@
     "modulePath": "src/types/headless.ts",
     "sourceLocation": {
       "filePath": "src/types/headless.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -3221,7 +3221,7 @@
     "modulePath": "src/features/headless/adapters/InMemoryFlowRuntimeStore.ts",
     "sourceLocation": {
       "filePath": "src/features/headless/adapters/InMemoryFlowRuntimeStore.ts",
-      "line": 16,
+      "line": 17,
       "column": 14
     },
     "exportPaths": [

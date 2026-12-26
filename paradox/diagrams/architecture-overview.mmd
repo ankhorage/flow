@@ -10,12 +10,14 @@ graph TD
   package__ankhorage_flow -.-> module_src_capabilities_index_ts
   module_src_cli_commands_api_ts["src/cli/commands/api.ts"]
   package__ankhorage_flow -.-> module_src_cli_commands_api_ts
+  module_src_cli_commands_api_ts --> module_src_cli_createStandaloneAccess_ts
   module_src_cli_commands_api_ts --> module_src_cli_loadFlowRuntimeAsync_ts
   module_src_cli_commands_api_ts --> module_src_cli_registerProcessShutdown_ts
   module_src_cli_commands_api_ts --> module_src_server_ts
   module_src_cli_commands_api_ts --> module_src_utils_validateFlowApiHostname_ts
   module_src_cli_commands_serve_ts["src/cli/commands/serve.ts"]
   package__ankhorage_flow -.-> module_src_cli_commands_serve_ts
+  module_src_cli_commands_serve_ts --> module_src_cli_createStandaloneAccess_ts
   module_src_cli_commands_serve_ts --> module_src_cli_registerProcessShutdown_ts
   module_src_cli_commands_serve_ts --> module_src_server_ts
   module_src_cli_commands_serve_ts --> module_src_utils_validateFlowApiHostname_ts
@@ -24,6 +26,8 @@ graph TD
   module_src_cli_commands_worker_ts --> module_src_cli_loadFlowRuntimeAsync_ts
   module_src_cli_commands_worker_ts --> module_src_cli_registerProcessShutdown_ts
   module_src_cli_commands_worker_ts --> module_src_server_ts
+  module_src_cli_createStandaloneAccess_ts["src/cli/createStandaloneAccess.ts"]
+  package__ankhorage_flow -.-> module_src_cli_createStandaloneAccess_ts
   module_src_cli_index_ts["src/cli/index.ts"]
   package__ankhorage_flow -.-> module_src_cli_index_ts
   module_src_cli_index_ts --> module_package_json
@@ -134,6 +138,7 @@ graph TD
   package__ankhorage_flow -.-> module_src_features_execution_domain_structurallyEqual_ts
   module_src_features_execution_domain_validateFlowDataSchema_ts["src/features/execution/domain/validateFlowDataSchema.ts"]
   package__ankhorage_flow -.-> module_src_features_execution_domain_validateFlowDataSchema_ts
+  module_src_features_execution_domain_validateFlowDataSchema_ts --> module_src_features_execution_domain_structurallyEqual_ts
   module_src_features_execution_ports_FlowPersistencePort_ts["src/features/execution/ports/FlowPersistencePort.ts"]
   package__ankhorage_flow -.-> module_src_features_execution_ports_FlowPersistencePort_ts
   module_src_features_execution_ports_FlowPersistencePort_ts --> module_src_types_durableExecution_ts
@@ -242,6 +247,8 @@ graph TD
   module_src_features_mcp_prepareMcpProviders_ts["src/features/mcp/prepareMcpProviders.ts"]
   package__ankhorage_flow -.-> module_src_features_mcp_prepareMcpProviders_ts
   module_src_features_mcp_prepareMcpProviders_ts --> module_src_features_mcp_McpToolError_ts
+  module_src_features_mcp_prepareMcpProviders_ts --> module_src_features_security_domain_isUnsafeIpv4_ts
+  module_src_features_mcp_prepareMcpProviders_ts --> module_src_features_security_domain_isUnsafeIpv6_ts
   module_src_features_mcp_prepareMcpProviders_ts --> module_src_types_mcp_ts
   module_src_features_mcp_validateMcpSchema_ts["src/features/mcp/validateMcpSchema.ts"]
   package__ankhorage_flow -.-> module_src_features_mcp_validateMcpSchema_ts
@@ -251,8 +258,14 @@ graph TD
   module_src_features_security_application_createFlowSecurityPort_ts --> module_src_features_security_domain_validateFlowSecurityTarget_ts
   module_src_features_security_application_createFlowSecurityPort_ts --> module_src_features_security_FlowSecurityError_ts
   module_src_features_security_application_createFlowSecurityPort_ts --> module_src_types_security_ts
+  module_src_features_security_domain_isUnsafeIpv4_ts["src/features/security/domain/isUnsafeIpv4.ts"]
+  package__ankhorage_flow -.-> module_src_features_security_domain_isUnsafeIpv4_ts
+  module_src_features_security_domain_isUnsafeIpv6_ts["src/features/security/domain/isUnsafeIpv6.ts"]
+  package__ankhorage_flow -.-> module_src_features_security_domain_isUnsafeIpv6_ts
   module_src_features_security_domain_validateFlowSecurityTarget_ts["src/features/security/domain/validateFlowSecurityTarget.ts"]
   package__ankhorage_flow -.-> module_src_features_security_domain_validateFlowSecurityTarget_ts
+  module_src_features_security_domain_validateFlowSecurityTarget_ts --> module_src_features_security_domain_isUnsafeIpv4_ts
+  module_src_features_security_domain_validateFlowSecurityTarget_ts --> module_src_features_security_domain_isUnsafeIpv6_ts
   module_src_features_security_domain_validateFlowSecurityTarget_ts --> module_src_features_security_FlowSecurityError_ts
   module_src_features_security_domain_validateFlowSecurityTarget_ts --> module_src_types_security_ts
   module_src_features_security_FlowSecurityError_ts["src/features/security/FlowSecurityError.ts"]

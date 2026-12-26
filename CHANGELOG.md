@@ -1,5 +1,12 @@
 # @ankhorage/flow
 
+## 0.12.1
+
+### Patch Changes
+
+- fb7c80a: Synchronize headless run status for retry deliveries. Retry exhaustion and successful retries now
+  reach the public run projection, and `runWorkerTickAsync` reports the run id for retried work.
+
 ## 0.12.0
 
 ### Minor Changes

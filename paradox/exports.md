@@ -20,7 +20,7 @@ Calculate an exponential retry time from persisted attempt state without ambient
 
 Kind: `value`
 Module: `src/features/execution/domain/compileFlowGraph.ts`
-Source: `src/features/execution/domain/compileFlowGraph.ts:7:14`
+Source: `src/features/execution/domain/compileFlowGraph.ts:8:14`
 
 Compile a valid acyclic graph into deterministic execution order.
 
@@ -35,7 +35,7 @@ Compile a valid acyclic graph into deterministic execution order.
 
 Kind: `value`
 Module: `src/features/execution/domain/createDefaultNodeRegistry.ts`
-Source: `src/features/execution/domain/createDefaultNodeRegistry.ts:8:14`
+Source: `src/features/execution/domain/createDefaultNodeRegistry.ts:9:14`
 
 Create the built-in operations that have no provider or host dependency.
 
@@ -90,7 +90,7 @@ Source: `src/features/execution/domain/createFlowNodeOperationResolver.ts:11:14`
 
 Kind: `value`
 Module: `src/features/headless/application/createFlowRuntime.ts`
-Source: `src/features/headless/application/createFlowRuntime.ts:26:14`
+Source: `src/features/headless/application/createFlowRuntime.ts:27:14`
 
 Compose the canonical versioned workflow API and client-independent worker boundary.
 
@@ -118,7 +118,7 @@ Creates the provider-neutral server-side authorization, approval, audit, and sec
 
 Kind: `value`
 Module: `src/features/execution/domain/createRetryWork.ts`
-Source: `src/features/execution/domain/createRetryWork.ts:5:14`
+Source: `src/features/execution/domain/createRetryWork.ts:6:14`
 
 Create the next immutable work attempt from a completed attempt and controlled clock.
 
@@ -151,7 +151,7 @@ Execute a compiled graph in deterministic order within one process.
 
 Kind: `value`
 Module: `src/features/execution/adapters/FileFlowPersistenceAdapter.ts`
-Source: `src/features/execution/adapters/FileFlowPersistenceAdapter.ts:21:14`
+Source: `src/features/execution/adapters/FileFlowPersistenceAdapter.ts:22:14`
 
 Create a self-hostable, single-process JSON persistence adapter for durable Flow state.
 
@@ -165,7 +165,7 @@ Create a self-hostable, single-process JSON persistence adapter for durable Flow
 
 Kind: `value`
 Module: `src/features/headless/adapters/FileFlowRuntimeStore.ts`
-Source: `src/features/headless/adapters/FileFlowRuntimeStore.ts:45:14`
+Source: `src/features/headless/adapters/FileFlowRuntimeStore.ts:46:14`
 
 ### Signatures
 
@@ -177,7 +177,7 @@ Source: `src/features/headless/adapters/FileFlowRuntimeStore.ts:45:14`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:30:1`
+Source: `src/types/headless.ts:31:1`
 
 ### Members
 
@@ -206,7 +206,7 @@ Source: `src/types/security.ts:53:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:149:1`
+Source: `src/types/headless.ts:150:1`
 
 ### Members
 
@@ -292,7 +292,7 @@ Source: `src/types/durableExecution.ts:60:1`
 | --- | --- | --- | --- | --- |
 | compensateAsync | property | `((input: { readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<FlowDurableEffectResult \| void>) \| undefined` | no |  |
 | executeAsync | property | `(input: { readonly idempotencyKey: string; readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<FlowDurableEffectResult \| void>` | yes |  |
-| reconcileAsync | property | `((input: { readonly idempotencyKey: string; readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<FlowDurableEffectResult \| "unknown">) \| undefined` | no |  |
+| reconcileAsync | property | `((input: { readonly idempotencyKey: string; readonly run: FlowDurableRun; readonly work: FlowDurableWork; }) => Promise<"unknown" \| FlowDurableEffectResult>) \| undefined` | no |  |
 
 ## FlowDurableEffectResult
 
@@ -367,7 +367,7 @@ Source: `src/types/execution.ts:81:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:125:1`
+Source: `src/types/headless.ts:126:1`
 
 ### Members
 
@@ -380,7 +380,7 @@ Source: `src/types/headless.ts:125:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:120:1`
+Source: `src/types/headless.ts:121:1`
 
 ### Members
 
@@ -418,7 +418,7 @@ Source: `src/types/execution.ts:36:1`
 | --- | --- | --- | --- | --- |
 | effect | property | `FlowNodeEffect` | yes |  |
 | executeAsync | property | `(input: { readonly config: FlowNodeConfig \| undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; readonly signal: AbortSignal; }) => Promise<FlowNodeOperationResult>` | yes |  |
-| reconcileAsync | property | `((input: { readonly config: FlowNodeConfig \| undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; }) => Promise<FlowNodeOperationResult \| "unknown">) \| undefined` | no |  |
+| reconcileAsync | property | `((input: { readonly config: FlowNodeConfig \| undefined; readonly effect: FlowNodeEffectIdentity; readonly input: Readonly<Record<FlowPortId, FlowDataRef>>; readonly node: FlowNode; }) => Promise<"unknown" \| FlowNodeOperationResult>) \| undefined` | no |  |
 
 ## FlowNodeOperationResolver
 
@@ -448,7 +448,7 @@ Source: `src/types/execution.ts:65:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:157:1`
+Source: `src/types/headless.ts:158:1`
 
 ### Members
 
@@ -481,7 +481,7 @@ Source: `src/types/security.ts:72:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| fetchAsync | method | `(input: { readonly allowedHosts: readonly string[]; readonly init?: RequestInit; readonly url: string; }) => Promise<Response>` | yes |  |
+| fetchAsync | method | `(input: { readonly allowedHosts: readonly string[]; readonly url: string; readonly init?: RequestInit; }) => Promise<Response>` | yes |  |
 
 ## FlowOutboxRecord
 
@@ -518,7 +518,7 @@ Source: `src/features/execution/ports/FlowPersistencePort.ts:8:1`
 | createOutboxAsync | property | `(record: FlowOutboxRecord) => Promise<void>` | yes |  |
 | createRunAsync | property | `(run: FlowDurableRun) => Promise<void>` | yes |  |
 | enqueueWorkAsync | property | `(work: FlowDurableWork) => Promise<void>` | yes |  |
-| finalizeWorkAsync | property | `(input: { readonly expectedRevision: number; readonly nextWork: readonly FlowDurableWork[]; readonly now: Date; readonly run: FlowDurableRun; readonly workId: string; readonly leaseFencingToken: number; readonly workerId: string; }) => Promise<boolean>` | yes |  |
+| finalizeWorkAsync | property | `(input: { readonly expectedRevision: number; readonly leaseFencingToken: number; readonly nextWork: readonly FlowDurableWork[]; readonly now: Date; readonly run: FlowDurableRun; readonly workerId: string; readonly workId: string; }) => Promise<boolean>` | yes |  |
 | markOutboxDeliveredAsync | property | `(id: string, result?: FlowDurableEffectResult) => Promise<boolean>` | yes |  |
 | readOutboxAsync | property | `(id: string) => Promise<FlowOutboxRecord \| undefined>` | yes |  |
 | readRunAsync | property | `(id: string) => Promise<FlowDurableRun \| undefined>` | yes |  |
@@ -526,7 +526,7 @@ Source: `src/features/execution/ports/FlowPersistencePort.ts:8:1`
 | recoverExpiredClaimsAsync | property | `(now: Date) => Promise<readonly string[]>` | yes |  |
 | releaseWorkAsync | property | `(input: { readonly dueAt: string; readonly id: string; readonly leaseFencingToken: number; readonly workerId: string; }) => Promise<boolean>` | yes |  |
 | transitionRunAsync | property | `(input: { readonly expectedRevision: number; readonly run: FlowDurableRun; }) => Promise<boolean>` | yes |  |
-| verifyClaimAsync | property | `(input: { readonly leaseFencingToken: number; readonly now: Date; readonly workId: string; readonly workerId: string; }) => Promise<boolean>` | yes |  |
+| verifyClaimAsync | property | `(input: { readonly leaseFencingToken: number; readonly now: Date; readonly workerId: string; readonly workId: string; }) => Promise<boolean>` | yes |  |
 
 ## FlowRateLimitPort
 
@@ -579,7 +579,7 @@ Source: `src/types/durableExecution.ts:99:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:48:1`
+Source: `src/types/headless.ts:49:1`
 
 ### Members
 
@@ -612,7 +612,7 @@ Source: `src/types/execution.ts:73:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:166:1`
+Source: `src/types/headless.ts:167:1`
 
 ### Members
 
@@ -631,13 +631,13 @@ Source: `src/types/headless.ts:166:1`
 | resolveApprovalAsync | method | `(input: { readonly actorId: string; readonly approvalId: string; readonly approved: boolean; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest \| undefined>` | yes |  |
 | retryRunAsync | method | `(scope: FlowResourceScope, runId: string) => Promise<FlowRunSnapshot \| undefined>` | yes |  |
 | runWorkerTickAsync | method | `() => Promise<readonly string[]>` | yes |  |
-| triggerAsync | method | `(input: { readonly flowId: string; readonly idempotencyKey: string; readonly input?: Readonly<Record<string, { readonly kind: "inline"; readonly value: DataContractValue; }>>; readonly runAt?: string; readonly scope: FlowResourceScope; readonly triggerId: string; }) => Promise<FlowRunSnapshot>` | yes |  |
+| triggerAsync | method | `(input: { readonly flowId: string; readonly idempotencyKey: string; readonly scope: FlowResourceScope; readonly triggerId: string; readonly input?: Readonly<Record<string, { readonly kind: "inline"; readonly value: DataContractValue; }>>; readonly runAt?: string; }) => Promise<FlowRunSnapshot>` | yes |  |
 
 ## FlowRuntimeDependencies
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:137:1`
+Source: `src/types/headless.ts:138:1`
 
 ### Members
 
@@ -655,7 +655,7 @@ Source: `src/types/headless.ts:137:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:63:1`
+Source: `src/types/headless.ts:64:1`
 
 ### Members
 
@@ -670,10 +670,10 @@ Source: `src/types/headless.ts:63:1`
 | listWorkflowRevisionsAsync | method | `(scope: FlowResourceScope, flowId: string) => Promise<readonly FlowWorkflowRevision[]>` | yes |  |
 | publishAsync | method | `(scope: FlowResourceScope, flowId: string, version: number, publishedAt: string) => Promise<FlowWorkflowRevision \| undefined>` | yes |  |
 | readEventsAsync | method | `(scope: FlowResourceScope, afterId: number, runId?: string) => Promise<readonly FlowRunEvent[]>` | yes |  |
-| resolveApprovalAsync | method | `(input: { readonly approvalId: string; readonly actorId: string; readonly approved: boolean; readonly now: string; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest \| undefined>` | yes |  |
+| resolveApprovalAsync | method | `(input: { readonly actorId: string; readonly approvalId: string; readonly approved: boolean; readonly now: string; readonly scope: FlowResourceScope; }) => Promise<FlowApprovalRequest \| undefined>` | yes |  |
 | saveApprovalAsync | method | `(scope: FlowResourceScope, approval: FlowApprovalRequest) => Promise<void>` | yes |  |
 | saveRunAsync | method | `(scope: FlowResourceScope, run: FlowRunSnapshot, idempotencyKey?: string) => Promise<FlowRunSnapshot>` | yes |  |
-| transitionRunAsync | method | `(input: { readonly expectedStatus: FlowExecutionStatus; readonly run: FlowRunSnapshot; readonly event: FlowRunEvent; readonly scope: FlowResourceScope; }) => Promise<boolean>` | yes |  |
+| transitionRunAsync | method | `(input: { readonly event: FlowRunEvent; readonly expectedStatus: FlowExecutionStatus; readonly run: FlowRunSnapshot; readonly scope: FlowResourceScope; }) => Promise<boolean>` | yes |  |
 
 ## FlowSecretCreateInput
 
@@ -899,7 +899,7 @@ Source: `src/types/durableExecution.ts:92:1`
 
 Kind: `type`
 Module: `src/types/headless.ts`
-Source: `src/types/headless.ts:23:1`
+Source: `src/types/headless.ts:24:1`
 
 ### Members
 
@@ -938,7 +938,7 @@ Provide the canonical durable persistence contract for embedded tests and local 
 
 Kind: `value`
 Module: `src/features/headless/adapters/InMemoryFlowRuntimeStore.ts`
-Source: `src/features/headless/adapters/InMemoryFlowRuntimeStore.ts:16:14`
+Source: `src/features/headless/adapters/InMemoryFlowRuntimeStore.ts:17:14`
 
 Create a deterministic in-memory store for embedded hosts and boundary tests.
 
