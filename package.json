@@ -169,7 +169,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node-esm.json && tsc --noEmit -p tsconfig.test.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.62",
+    "@ankhorage/ankh": "^0.13.63",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.12.0"
   },
