@@ -171,7 +171,7 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.69",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.17.0"
+    "@ankhorage/contracts": "^31.17.1"
   },
   "peerDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
