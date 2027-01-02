@@ -1,9 +1,13 @@
 {
-  "packageName": "@ankhorage/flow",
+  "packageName": "Ankhorage Flow",
   "packageId": "@ankhorage/flow",
-  "description": "Standalone workflow engine foundation for Ankhorage.",
-  "collaborators": null,
-  "donation": null,
+  "description": "Provides a standalone workflow engine foundation with deterministic graph compilation and single-process execution.",
+  "purpose": "Give applications a reusable workflow execution foundation with explicit persistence, security, and transport ports.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.12.3",
+      "value": "v0.12.4",
       "color": "cb3837"
     },
     {

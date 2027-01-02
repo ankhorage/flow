@@ -1,5 +1,43 @@
 # @ankhorage/flow
 
+## 0.12.4
+
+### Patch Changes
+
+- c965de1: Update dependencies: `@ankhorage/ankh`.
+- 4dee53f: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- eae2f5a: Update dependencies: `@ankhorage/contracts`.
+- 3282c88: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 679a6a8: Update dependencies: `@ankhorage/contracts`.
+- 91eeffa: Update dependencies: `@ankhorage/ankh`.
+- 7b67f85: Update dependencies: `@ankhorage/ankh`.
+- b3d19fb: Update dependencies: `@ankhorage/capability`, `@ankhorage/contracts`, `@ankhorage/paradox`, `@ankhorage/secrets-supabase-vault`.
+- c0f3c5c: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 1f03450: Update dependencies: `@ankhorage/ankh`.
+- 8a2aa47: Update dependencies: `@ankhorage/contracts`.
+- 9e29e7f: Update dependencies: `@ankhorage/contracts`.
+- ccb8d72: Update dependencies: `@ankhorage/ankh`.
+- 538d4f4: Update dependencies: `@ankhorage/contracts`.
+- 195ccac: Update dependencies: `@ankhorage/ankh`.
+- 36f70da: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 39812cb: Update dependencies: `@ankhorage/contracts`.
+- ff69915: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 05fe149: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 1ff1fe5: Update dependencies: `@ankhorage/contracts`.
+- e722d73: Update dependencies: `@ankhorage/ankh`.
+- c722421: Update dependencies: `@ankhorage/contracts`.
+- 2582174: Update dependencies: `@ankhorage/contracts`.
+- 3491ddf: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- 8aa088f: Update dependencies: `@ankhorage/contracts`.
+- 7878e2a: Update dependencies: `@ankhorage/contracts`.
+- 1bfdb2f: Update dependencies: `@ankhorage/contracts`.
+- 43133c1: Update dependencies: `@ankhorage/contracts`.
+- abc6422: Update dependencies: `@ankhorage/contracts`.
+- af7275e: Update dependencies: `@ankhorage/ankh`, `@ankhorage/devtools`.
+- a1a4b1a: Update dependencies: `@ankhorage/contracts`.
+- 1f91ed9: Update dependencies: `@ankhorage/contracts`.
+- 00b9c62: Update dependencies: `@ankhorage/ankh`.
+
 ## 0.12.3
 
 ### Patch Changes
